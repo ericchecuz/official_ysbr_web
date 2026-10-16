@@ -14,7 +14,7 @@
     position: relative;
     background: #000;
     border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
     width: 90%;
     max-width: 800px;
     max-height: 85vh;
@@ -138,9 +138,6 @@
 }
 
 @media (max-width: 480px) {
-    .panel {
-        border-radius: 12px;
-    }
 
     .modalHeader {
         padding: 1rem 1rem 0.5rem;

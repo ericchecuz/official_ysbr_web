@@ -14,6 +14,8 @@
     "events": "EVENTI",
     "projects": "PROGETTI",
     "courses": "CORSI",
+    "coursesKitesurf": "KITESURF",
+    "coursesYoga": "YOGA",
     "faq": "FAQ",
     "shop": "SHOP",
     "joinButton": "UNISCITI ALLA FAM"
@@ -73,7 +75,7 @@
       },
       "NATURA": {
         "title": "NATURA",
-        "description": "YSBR nasce e cresce con un legame profondo con l'ambiente, il mare, la montagna e gli spazi aperti. Crediamo in uno stile di vita attivo e consapevole, che rispetta il territorio e ne celebra la bellezza. Perchè per noi la natura è casa è parte fondamentale della nostra identità. È equilibrio, libertà e ispirazione. Le nostre attività outdoor sono un invito a rallentare, respirare e vivere esperienze autentiche, lontano dal rumore."
+        "description": "YSBR nasce e cresce con un legame profondo con l'ambiente, il mare, la montagna e gli spazi aperti. Crediamo in uno stile di vita attivo e consapevole, che rispetta il territorio e ne celebra la bellezza. Perché per noi la natura è casa, è parte fondamentale della nostra identità. È equilibrio, libertà e ispirazione. Le nostre attività outdoor sono un invito a rallentare, respirare e vivere esperienze autentiche, lontano dal rumore."
       }
     }
   },
@@ -85,6 +87,7 @@
     "pastEvents": "Eventi passati",
     "collab": "collab",
     "tbc": "TBC",
+    "soldOut": "SOLD OUT",
     "past": "Concluso",
     "empty": "Nessun evento trovato per questo filtro.",
     "filterByActivity": "Attività",
@@ -98,7 +101,7 @@
       "1": "7 Novembre",
       "2": "4 — 8 Dicembre",
       "3": "16 Gennaio",
-      "4": "20 — 21 Gennaio",
+      "4": "20 — 21 Febbraio",
       "5": "3 Aprile",
       "6": "8 Maggio",
       "7": "18 — 25 Settembre"
@@ -128,14 +131,14 @@
     },
     "SPORT": [
       "Lezioni di kitesurf",
-      "Sessioni di Ski e snowboard",
+      "Sessioni di sci e snowboard",
       "Sessioni di slackline e Balance Games",
-      "Corsi di Yoga e Animal Flow",
-      "Sessioni di Wakeboard e Wakesurf",
+      "Corsi di yoga e Animal Flow",
+      "Sessioni di wakeboard e wakesurf",
       "Trekking, arrampicata, bivaccate e attività in natura"
     ],
     "MUSICA": [
-      "Dj set & performance Live",
+      "DJ set e performance live",
       "Consulenza artistica per eventi",
       "Organizzazione eventi musicali",
       "Supporto a crew e artisti indipendenti",
@@ -148,12 +151,12 @@
     "bookCta": "Prenota su WhatsApp",
     "comingSoon": "Prossimamente",
     "categoryLabels": {
-      "KITE": "KITE SURF",
+      "KITE": "KITESURF",
       "YOGA": "YOGA"
     },
     "items": {
       "KITE": {
-        "title": "KITE SURF",
+        "title": "KITESURF",
         "description": [
           "Alessandro e Ben si sono conosciuti in acqua: una vela rotta, una mano tesa senza esitare, e in pochi minuti un'amicizia vera.",
           "Ben ti segue passo dopo passo: dalle prime planate, se parti da zero, fino a salti e freestyle, se sai già andare. In acqua usiamo attrezzatura Ventum Kiteboarding, un brand nuovo e super conveniente.",
@@ -292,7 +295,7 @@
         "answer": "Sì. Con le lezioni avanzate progredisci con salti e manovre di freestyle, sempre in sicurezza. Scrivici e le organizziamo insieme."
       },
       {
-        "question": "Cosa è incluso nel prezzo?",
+        "question": "Cos'è incluso nel prezzo?",
         "answer": "Nelle lezioni per principianti attrezzatura e barca sono sempre incluse, sia nella lezione singola sia nel pacchetto da 4 ore."
       },
       {
@@ -328,7 +331,7 @@
   },
   "privacy": {
     "title": "PRIVACY & COOKIE POLICY",
-    "lastUpdate": "Ultimo aggiornamento: giugno 2026",
+    "lastUpdate": "Ultimo aggiornamento: ottobre 2026",
     "sections": [
       {
         "title": "Titolare del trattamento",
@@ -344,7 +347,7 @@
       },
       {
         "title": "Servizi di terze parti",
-        "body": "Il sito utilizza i seguenti servizi esterni:\n\n• Google Fonts — per il caricamento dei font tipografici. Google potrebbe raccogliere l'indirizzo IP dell'utente (Informativa Google: https://policies.google.com/privacy)\n• Cognitoforms — per il modulo di iscrizione soci\n• Instagram e WhatsApp — link esterni ai profili dell'associazione"
+        "body": "Il sito utilizza i seguenti servizi esterni:\n\n• Cognitoforms — per il modulo di iscrizione soci\n• Instagram e WhatsApp — link esterni ai profili dell'associazione"
       },
       {
         "title": "Log del server",

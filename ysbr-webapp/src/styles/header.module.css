@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
-
 .header_container {
     position: fixed;
     width: 100%;
@@ -82,7 +80,7 @@
     background-color: rgba(232, 50, 138, 0.15);
     color: #fff;
     border: 1px solid var(--accent-color);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     padding: 0.5rem 1rem;
     cursor: pointer;
     font-size: 1rem;
@@ -112,6 +110,261 @@
     font-size: 1rem;
 }
 
+/* ===== Voce con sottomenu (es. CORSI -> Kitesurf, Yoga) ===== */
+
+.navDropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.navDropdown > .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+/* Freccia piena, con lo stesso peso del testo in grassetto */
+.caret {
+    flex-shrink: 0;
+    font-size: 0.8em;
+    transition: transform 0.25s ease;
+}
+
+/*
+ * Il sottomenu si apre:
+ *   - passandoci sopra, solo dove c'è davvero un mouse (sui touch l'hover
+ *     resterebbe "appiccicato" dopo il tocco)
+ *   - col tocco (classe .open, gestita in Header.jsx)
+ *   - con la tastiera (:focus-visible, che il tocco non attiva)
+ */
+@media (hover: hover) {
+    .navDropdown:hover .caret {
+        transform: rotate(180deg);
+    }
+}
+
+.navDropdown.open .caret,
+.navDropdown:has(:focus-visible) .caret {
+    transform: rotate(180deg);
+}
+
+/*
+ * Il padding in alto fa da ponte invisibile tra la voce e il menu: spostando
+ * il mouse verso il basso il sottomenu non si chiude a metà strada.
+ * visibility (e non solo opacity) tiene fuori dal Tab le voci quando è chiuso.
+ */
+.submenu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    min-width: 190px;
+    padding-top: 0.9rem;
+    transform: translate(-50%, 6px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+@media (hover: hover) {
+    .navDropdown:hover .submenu {
+        transform: translate(-50%, 0);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
+    }
+}
+
+.navDropdown.open .submenu,
+.navDropdown:has(:focus-visible) .submenu {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
+}
+
+.submenuList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0.5rem;
+    list-style: none;
+    background-color: #000;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-md);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.submenuLink,
+.submenuLocked {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.submenuLink {
+    color: #fff;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.submenuLink:hover,
+.submenuLink:focus-visible {
+    background-color: rgba(232, 50, 138, 0.15);
+    color: var(--accent-color);
+}
+
+/* Pagina aperta in questo momento */
+.submenuLinkCurrent {
+    color: var(--accent-color);
+}
+
+.submenuLocked {
+    color: rgba(255, 255, 255, 0.4);
+    cursor: not-allowed;
+}
+
+.submenuLockIcon {
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ===== Sottomenu nel menu del telefono: una tendina sotto la voce ===== */
+
+.mobileGroup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/*
+ * La voce è un bottone che apre e chiude la tendina. Resta bianca come le
+ * altre: sul touch l'hover del menu (che schiarisce i link) resterebbe
+ * attaccato dopo il tocco, e il riquadro di focus del browser compare solo
+ * con la tastiera, in rosa.
+ */
+.mobile_menu .link.mobileToggle,
+.mobile_menu .link.mobileToggle:hover {
+    color: #fff;
+}
+
+/* Tendina aperta: voce e freccia in fucsia */
+.mobile_menu .link.mobileToggle.mobileToggleOpen,
+.mobile_menu .link.mobileToggle.mobileToggleOpen:hover {
+    color: var(--accent-color);
+}
+
+.mobileToggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobileToggle:focus {
+    outline: none;
+}
+
+.mobileToggle:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 4px;
+    border-radius: var(--radius-md);
+}
+
+/* La freccia prende il colore della voce: bianca da chiusa, fucsia da aperta */
+.mobileCaret {
+    flex-shrink: 0;
+    font-size: 0.8em;
+    transition: transform 0.25s ease;
+}
+
+.mobileCaretOpen {
+    transform: rotate(180deg);
+}
+
+/*
+ * Contenitore che si apre e si chiude. Va da bordo a bordo del menu: i
+ * margini negativi annullano il padding laterale di .mobile_left_links.
+ */
+.mobileSublinks {
+    align-self: stretch;
+    max-height: 0;
+    margin: 0 -1rem;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, margin-top 0.3s ease, opacity 0.2s ease;
+}
+
+.mobileSublinksOpen {
+    max-height: 12rem;
+    margin-top: 0.75rem;
+    opacity: 1;
+}
+
+/* Fascia della tendina a tutta larghezza, nel fucsia del sito */
+.mobilePanel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid rgba(232, 50, 138, 0.4);
+    border-bottom: 1px solid rgba(232, 50, 138, 0.4);
+    background: rgba(232, 50, 138, 0.14);
+}
+
+/* Voci centrate come il resto del menu; tutta la riga è toccabile */
+.mobileSubitem,
+.mobileSubitemLocked {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.mobileSubitem {
+    color: #fff;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease;
+}
+
+.mobileSubitem:active {
+    background-color: rgba(232, 50, 138, 0.25);
+}
+
+/* Bianca come la scritta (fucsia solo se è la pagina aperta) */
+.mobileSubitemIcon {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+}
+
+.mobileSubitemLocked {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.mobileSublinkLockIcon {
+    font-size: 0.75rem;
+}
+
 .langDropdown {
     position: relative;
     margin-left: 0.5rem;
@@ -120,7 +373,7 @@
 .langToggle {
     background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     color: white;
     font-size: 1rem;
     font-weight: 700;
@@ -150,7 +403,7 @@
     right: 0;
     background: #111;
     border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     overflow: hidden;
     z-index: 100;
     min-width: 100%;
@@ -246,7 +499,8 @@
     }
 
     .mobile_menu.open {
-        max-height: 500px;
+        /* Abbastanza per tutte le voci, sottomenu dei corsi compreso */
+        max-height: 700px;
         opacity: 1;
         padding: 1.5rem 0;
         pointer-events: auto;

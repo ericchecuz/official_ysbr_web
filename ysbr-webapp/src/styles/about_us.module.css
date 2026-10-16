@@ -62,7 +62,7 @@
 .servicesCta {
     background: transparent;
     border: 1px solid var(--accent-color);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     padding: 0.6rem 1.5rem;
     color: #fff;
     font-size: 0.9rem;

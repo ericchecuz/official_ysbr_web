@@ -22,11 +22,19 @@ function SiteLayout({ children }) {
   const leftItems = [
     { label: t("header.aboutUs"), href: '#about' },
     { label: t("header.events"), href: '#events' },
-    { label: t("header.courses"), href: '#courses' },
+    {
+      label: t("header.courses"),
+      href: '#courses',
+      children: [
+        { label: t("header.coursesKitesurf"), href: '/kitesurf/' },
+        { label: t("header.coursesYoga"), locked: true },
+      ],
+    },
   ];
 
   const rightItems = [
-    { label: t("header.projects"), href: '#projects', type: 'link', locked: true },
+    // Voci nascoste per ora: basta togliere il commento per rimetterle
+  //  { label: t("header.projects"), href: '#projects', type: 'link', locked: true },
   //  { label: t("header.shop"), href: '#shop', type: 'link', locked: true },
     { label: t("header.joinButton"), href: '#joinus', type: 'button', class: 'joinButton' },
   ];

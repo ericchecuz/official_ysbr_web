@@ -16,12 +16,18 @@ import kiteAir from './assets/kitesurf/kite-air.jpg';
 import kiteCarve from './assets/kitesurf/kite-carve.jpg';
 import kiteBeach from './assets/kitesurf/kite-beach.jpg';
 import famBeach from './assets/kitesurf/fam-beach.jpg';
+import benPhoto from './assets/kitesurf/ben.jpg';
 
 // Sezioni raggiungibili con un link diretto, es. www.ysbr.it/kitesurf/#prezzi
 const SECTION_IDS = ['storia', 'come-funziona', 'prezzi', 'faq'];
 
 // Le didascalie (alt) sono nelle traduzioni, nello stesso ordine
 const GALLERY = [kiteRide, kiteAir, kiteCarve];
+
+// Foto nel cerchio della scheda istruttore, per nome (come in translations: kitesurfPage.people)
+const PEOPLE_PHOTOS = {
+  Ben: benPhoto,
+};
 
 /*
  * Un'unica entrata di tutta la pagina al caricamento: dissolvenza e leggera
@@ -136,8 +142,21 @@ function KitesurfContent() {
                 {list('people').map((person) => (
                   <article key={person.name} className={styles.person}>
                     <span className={styles.personRole}>{person.role}</span>
-                    <h3 className={styles.personName}>{person.name}</h3>
-                    <span className={styles.personFact}>{person.fact}</span>
+                    <div className={styles.personHead}>
+                      {PEOPLE_PHOTOS[person.name] && (
+                        <img
+                          src={PEOPLE_PHOTOS[person.name]}
+                          alt={person.name}
+                          className={styles.personPhoto}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      )}
+                      <div className={styles.personHeadText}>
+                        <h3 className={styles.personName}>{person.name}</h3>
+                        <span className={styles.personFact}>{person.fact}</span>
+                      </div>
+                    </div>
                     <p className={styles.personBio}>{person.bio}</p>
                   </article>
                 ))}
@@ -184,7 +203,7 @@ function KitesurfContent() {
                 <img
                   src={famBeach}
                   alt={text('communityImageAlt')}
-                  className={`${styles.photo} ${styles.communityPhoto}`}
+                  className={styles.photo}
                   loading="lazy"
                   decoding="async"
                 />

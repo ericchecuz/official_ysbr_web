@@ -11,6 +11,7 @@ import { overlayMotion, panelMotion } from "./commons/modalMotion";
  * una stagione attraversa il capodanno (es. novembre 2026 -> settembre 2027).
  * Il testo della data mostrato nella card è in translations: eventsModal.dates.<id>.
  * "location" è facoltativo: senza, la riga del luogo non compare.
+ * Badge facoltativi: collab, tbc (da confermare), soldOut (posti esauriti).
  */
 const eventsData = [
   {
@@ -26,6 +27,7 @@ const eventsData = [
     end: "2026-12-08",
     title: "SANTAMBRO",
     location: "Montgenèvre (FR)",
+    soldOut: true,
     tags: ["snowboard", "ski", "snowkite", "chalet", "private party"],
   },
   {
@@ -37,8 +39,8 @@ const eventsData = [
   },
   {
     id: 4,
-    start: "2027-01-20",
-    end: "2027-01-21",
+    start: "2027-02-20",
+    end: "2027-02-21",
     title: "Snow'N'Funky Trip",
     tags: ["snowboard", "ski", "snowkite", "camping", "party"],
   },
@@ -177,6 +179,11 @@ function EventsModal({ isOpen, onClose }) {
       .sort((a, b) => a.start.localeCompare(b.start)),
   })).filter((m) => m.events.length > 0);
 
+  // Tutti i mesi visibili hanno un solo evento: le card sono a una colonna e
+  // la modale si stringe, altrimenti verrebbero lunghissime
+  const isSingleColumn =
+    eventsByMonth.length > 0 && eventsByMonth.every((m) => m.events.length === 1);
+
   const handleClose = () => {
     onClose();
     resetAll();
@@ -194,7 +201,7 @@ function EventsModal({ isOpen, onClose }) {
           onClick={handleClose}
         >
           <motion.div
-            className={styles.panel}
+            className={`${styles.panel} ${isSingleColumn ? styles.panelNarrow : ""}`}
             {...panelMotion}
             onClick={(e) => e.stopPropagation()}
           >
@@ -295,29 +302,37 @@ function EventsModal({ isOpen, onClose }) {
               {eventsByMonth.map((month) => (
                 <div key={month.key} className={styles.monthSection}>
                   <h3 className={styles.monthTitle}>{month.name}</h3>
-                  <div className={styles.eventsGrid}>
+                  {/* Un solo evento nel mese: card a tutta larghezza, disposta in orizzontale */}
+                  <div
+                    className={`${styles.eventsGrid} ${
+                      month.events.length === 1 ? styles.eventsGridSingle : ""
+                    }`}
+                  >
                     {month.events.map((event) => (
                       <div
                         key={event.id}
                         className={`${styles.eventCard} ${isPast(event.end) ? styles.eventCardPast : ""}`}
                       >
-                        <div className={styles.eventCardHeader}>
-                          <h4 className={styles.eventTitle}>
-                            {event.title}
-                            {event.collab && <span className={styles.collabBadge}>{t("eventsModal.collab")}</span>}
-                            {event.tbc && <span className={styles.tbcBadge}>{t("eventsModal.tbc")}</span>}
-                          </h4>
-                        </div>
-                        <p className={styles.eventDate}>
-                          <IoCalendarOutline className={styles.inlineIcon} />
-                          {t(`eventsModal.dates.${event.id}`)}
-                        </p>
-                        {event.location && (
-                          <p className={styles.eventLocation}>
-                            <IoLocationOutline className={styles.inlineIcon} />
-                            {event.location}
+                        <div className={styles.eventMain}>
+                          <div className={styles.eventCardHeader}>
+                            <h4 className={styles.eventTitle}>
+                              {event.title}
+                              {event.collab && <span className={styles.collabBadge}>{t("eventsModal.collab")}</span>}
+                              {event.tbc && <span className={styles.tbcBadge}>{t("eventsModal.tbc")}</span>}
+                              {event.soldOut && <span className={styles.soldOutBadge}>{t("eventsModal.soldOut")}</span>}
+                            </h4>
+                          </div>
+                          <p className={styles.eventDate}>
+                            <IoCalendarOutline className={styles.inlineIcon} />
+                            {t(`eventsModal.dates.${event.id}`)}
                           </p>
-                        )}
+                          {event.location && (
+                            <p className={styles.eventLocation}>
+                              <IoLocationOutline className={styles.inlineIcon} />
+                              {event.location}
+                            </p>
+                          )}
+                        </div>
                         <div className={styles.eventTags}>
                           {event.tags.map((tag) => (
                             <span key={tag} className={styles.eventTag}>{tag}</span>

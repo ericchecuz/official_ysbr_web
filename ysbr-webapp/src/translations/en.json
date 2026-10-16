@@ -14,6 +14,8 @@
     "events": "EVENTS",
     "projects": "PROJECTS",
     "courses": "COURSES",
+    "coursesKitesurf": "KITESURF",
+    "coursesYoga": "YOGA",
     "faq": "FAQ",
     "shop": "SHOP",
     "joinButton": "JOIN THE FAM"
@@ -85,7 +87,8 @@
     "pastEvents": "Past events",
     "collab": "collab",
     "tbc": "TBC",
-    "past": "Past",
+    "soldOut": "SOLD OUT",
+    "past": "Ended",
     "empty": "No events found for this filter.",
     "filterByActivity": "Activity",
     "filterByMonth": "Month",
@@ -98,7 +101,7 @@
       "1": "November 7",
       "2": "December 4 — 8",
       "3": "January 16",
-      "4": "January 20 — 21",
+      "4": "February 20 — 21",
       "5": "April 3",
       "6": "May 8",
       "7": "September 18 — 25"
@@ -135,7 +138,7 @@
       "Trekking, climbing, bivouacs & nature activities"
     ],
     "MUSICA": [
-      "DJ sets & Live performances",
+      "DJ sets & live performances",
       "Artistic consulting for events",
       "Music event organization",
       "Support for crews & independent artists",
@@ -148,12 +151,12 @@
     "bookCta": "Book on WhatsApp",
     "comingSoon": "Coming soon",
     "categoryLabels": {
-      "KITE": "KITE SURF",
+      "KITE": "KITESURF",
       "YOGA": "YOGA"
     },
     "items": {
       "KITE": {
-        "title": "KITE SURF",
+        "title": "KITESURF",
         "description": [
           "Alessandro and Ben met on the water: a broken kite, a hand offered without hesitating, and a real friendship within minutes.",
           "Ben guides you step by step: from your first rides, if you're starting from zero, to jumps and freestyle, if you already ride. On the water we use Ventum Kiteboarding gear, a new and super affordable brand.",
@@ -328,7 +331,7 @@
   },
   "privacy": {
     "title": "PRIVACY & COOKIE POLICY",
-    "lastUpdate": "Last updated: June 2026",
+    "lastUpdate": "Last updated: October 2026",
     "sections": [
       {
         "title": "Data Controller",
@@ -344,7 +347,7 @@
       },
       {
         "title": "Third-party services",
-        "body": "The site uses the following external services:\n\n• Google Fonts — for loading web fonts. Google may collect the user's IP address (Google Privacy Policy: https://policies.google.com/privacy)\n• Cognitoforms — for the membership registration form\n• Instagram and WhatsApp — external links to the association's profiles"
+        "body": "The site uses the following external services:\n\n• Cognitoforms — for the membership registration form\n• Instagram and WhatsApp — external links to the association's profiles"
       },
       {
         "title": "Server logs",
