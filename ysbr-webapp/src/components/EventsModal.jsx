@@ -6,138 +6,98 @@ import { useLanguage } from "../context/LanguageContext";
 import { useScrollLock } from "../hooks/useScrollLock";
 import { overlayMotion, panelMotion } from "./commons/modalMotion";
 
-const currentYear = new Date().getFullYear();
-
+/*
+ * Calendario della stagione. Ogni evento ha inizio e fine con l'anno, perché
+ * una stagione attraversa il capodanno (es. novembre 2026 -> settembre 2027).
+ * Il testo della data mostrato nella card è in translations: eventsModal.dates.<id>.
+ * "location" è facoltativo: senza, la riga del luogo non compare.
+ */
 const eventsData = [
   {
     id: 1,
-    month: 1,
-    endDate: `${currentYear}-02-28`,
-    title: "Snow'N'Funky Trip",
-    location: "Madesimo (SO)",
-    tags: ["snowboard", "ski", "camping", "party open-air"],
+    start: "2026-11-07",
+    end: "2026-11-07",
+    title: "NIGHT OUT vol3",
+    tags: ["trekking", "yoga", "bivaccata"],
   },
   {
     id: 2,
-    month: 2,
-    endDate: `${currentYear}-03-07`,
-    title: "EDS Skatepark",
-    location: "Milano Bicocca (MI)",
-    tags: ["skateboard", "balance game", "markets"],
+    start: "2026-12-04",
+    end: "2026-12-08",
+    title: "SANTAMBRO",
+    location: "Montgenèvre (FR)",
+    tags: ["snowboard", "ski", "snowkite", "chalet", "private party"],
   },
   {
     id: 3,
-    month: 2,
-    endDate: `${currentYear}-03-22`,
-    title: "THE MELTDOWN",
-    location: "Madesimo (SO)",
-    tags: ["snowboard", "ski", "camping", "party open-air"],
+    start: "2027-01-16",
+    end: "2027-01-16",
+    title: "NIGHT OUT vol4",
+    tags: ["trekking", "bivaccata", "ciaspolata"],
   },
   {
     id: 4,
-    month: 3,
-    endDate: `${currentYear}-04-12`,
-    title: "MICELIUM SOUND",
-    location: "LUME - Milano (MI)",
-    collab: true,
-    tags: ["party indoor", "balance game", "markets"],
+    start: "2027-01-20",
+    end: "2027-01-21",
+    title: "Snow'N'Funky Trip",
+    tags: ["snowboard", "ski", "snowkite", "camping", "party"],
   },
   {
     id: 5,
-    month: 3,
-    endDate: `${currentYear}-05-03`,
-    title: "Kite'N'Funky Trip",
-    location: "Marina di Grosseto (GR)",
-    tags: ["kitesurf", "camping", "party open-air"],
+    start: "2027-04-03",
+    end: "2027-04-03",
+    title: "YSBR BDAY",
+    tags: ["party", "balance game", "Sìstand"],
   },
   {
     id: 6,
-    month: 4,
-    endDate: `${currentYear}-05-16`,
-    title: "BUKA",
-    location: "Milano (MI)",
-    collab: true,
-    tbc: true,
-    tags: ["party indoor", "balance game", "markets"],
+    start: "2027-05-08",
+    end: "2027-05-08",
+    title: "Maremma Wild Camp",
+    tags: ["kitesurf", "yoga", "climbing", "camping", "party"],
   },
   {
     id: 7,
-    month: 5,
-    endDate: `${currentYear}-06-07`,
-    title: "MILANO SUD FESTIVAL",
-    location: "Parco Ravizza - Milano (MI)",
-    collab: true,
-    tags: ["markets", "party open-air", "balance game"],
-  },
-  {
-    id: 8,
-    month: 5,
-    endDate: `${currentYear}-06-15`,
-    title: "SAVE THE LAKE",
-    location: "Valmadrera (CO)",
-    collab: true,
-    tbc: true,
-    tags: ["kitesurf", "festival", "markets", "party open-air", "yoga", "camping"],
-  },
-  {
-    id: 9,
-    month: 5,
-    endDate: `${currentYear}-06-27`,
-    title: "BUKA",
-    location: "Milano (MI)",
-    collab: true,
-    tbc: true,
-    tags: ["party indoor", "balance game", "markets"],
-  },
-  {
-    id: 10,
-    month: 6,
-    endDate: `${currentYear}-07-05`,
-    title: "Wake'N'Funky Trip",
-    location: "Pavia (PV)",
-    tags: ["wakesurf", "camping", "party open-air", "yoga"],
-  },
-  {
-    id: 11,
-    month: 8,
-    endDate: `${currentYear}-09-06`,
-    title: "KOMOREBI",
-    location: "Cuneo (CN)",
-    collab: true,
-    tags: ["festival", "markets", "party open-air", "yoga", "camping", "balance game"],
-  },
-  {
-    id: 12,
-    month: 8,
-    endDate: `${currentYear}-09-13`,
-    title: "ULTIMA FESTA",
-    location: "Marina di Grosseto (GR)",
-    tags: ["kitesurf", "festival", "markets", "party open-air", "balance game", "camping", "yoga"],
-  },
-  {
-    id: 13,
-    month: 11,
-    endDate: `${currentYear}-12-08`,
-    title: "SANTAMBRO",
-    location: "Montgenèvre (FR)",
-    tags: ["snowboard", "chalet", "private party", "ski"],
+    start: "2027-09-18",
+    end: "2027-09-25",
+    title: "Egypt Kite Trip",
+    tags: ["kitesurf", "yoga", "private party"],
   },
 ];
 
-const ALL_TAGS = [...new Set(eventsData.flatMap((e) => e.tags))].sort();
-const ACTIVE_MONTH_INDICES = [...new Set(eventsData.map((e) => e.month))].sort((a, b) => a - b);
-
-function isPast(endDate) {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  return new Date(endDate) < today;
+// "2026-11-07" -> data a mezzanotte ora locale (new Date("2026-11-07") sarebbe
+// mezzanotte UTC, cioè il giorno prima per chi è a ovest di Greenwich)
+function parseDate(iso) {
+  const [year, month, day] = iso.split("-").map(Number);
+  return new Date(year, month - 1, day);
 }
 
+// Chiave del mese di inizio, ordinabile: "2026-11"
+const monthKey = (event) => event.start.slice(0, 7);
+
+function isPast(end) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return parseDate(end) < today;
+}
+
+const ALL_TAGS = [...new Set(eventsData.flatMap((e) => e.tags))].sort((a, b) =>
+  a.localeCompare(b, "it", { sensitivity: "base" })
+);
+const ACTIVE_MONTHS = [...new Set(eventsData.map(monthKey))].sort();
+
 const PAST_ONLY_MONTHS = new Set(
-  ACTIVE_MONTH_INDICES.filter((mi) =>
-    eventsData.filter((e) => e.month === mi).every((e) => isPast(e.endDate))
+  ACTIVE_MONTHS.filter((key) =>
+    eventsData.filter((e) => monthKey(e) === key).every((e) => isPast(e.end))
   )
 );
+
+// "2026/27" se la stagione attraversa il capodanno, altrimenti "2027"
+const seasonYears = [...new Set(eventsData.flatMap((e) => [e.start, e.end].map((d) => d.slice(0, 4))))].sort();
+const SEASON_LABEL =
+  seasonYears.length > 1
+    ? `${seasonYears[0]}/${seasonYears[seasonYears.length - 1].slice(2)}`
+    : seasonYears[0];
 
 function EventsModal({ isOpen, onClose }) {
   const { t } = useLanguage();
@@ -182,11 +142,14 @@ function EventsModal({ isOpen, onClose }) {
     );
   };
 
-  const toggleMonth = (monthIndex) => {
+  const toggleMonth = (key) => {
     setActiveMonths((prev) =>
-      prev.includes(monthIndex) ? prev.filter((m) => m !== monthIndex) : [...prev, monthIndex]
+      prev.includes(key) ? prev.filter((m) => m !== key) : [...prev, key]
     );
   };
+
+  // "2026-11" -> "Novembre 2026"
+  const monthLabel = (key) => `${months[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}`;
 
   const resetAll = () => {
     setActiveTags([]);
@@ -196,8 +159,8 @@ function EventsModal({ isOpen, onClose }) {
 
   const filtered = eventsData.filter((e) => {
     const passTag = activeTags.length === 0 || activeTags.every((tag) => e.tags.includes(tag));
-    const passMonth = activeMonths.length === 0 || activeMonths.includes(e.month);
-    const past = isPast(e.endDate);
+    const passMonth = activeMonths.length === 0 || activeMonths.includes(monthKey(e));
+    const past = isPast(e.end);
     const passTime =
       timeFilter === "all" ||
       (timeFilter === "upcoming" && !past) ||
@@ -205,9 +168,13 @@ function EventsModal({ isOpen, onClose }) {
     return passTag && passMonth && passTime;
   });
 
-  const eventsByMonth = months.map((name, i) => ({
-    name,
-    events: filtered.filter((e) => e.month === i),
+  // Mesi in ordine cronologico, anche a cavallo tra due anni
+  const eventsByMonth = ACTIVE_MONTHS.map((key) => ({
+    key,
+    name: monthLabel(key),
+    events: filtered
+      .filter((e) => monthKey(e) === key)
+      .sort((a, b) => a.start.localeCompare(b.start)),
   })).filter((m) => m.events.length > 0);
 
   const handleClose = () => {
@@ -232,7 +199,7 @@ function EventsModal({ isOpen, onClose }) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className={styles.modalHeader}>
-              <h2 className={styles.modalTitle}>{t("eventsModal.title")} {currentYear}</h2>
+              <h2 className={styles.modalTitle}>{t("eventsModal.title")} {SEASON_LABEL}</h2>
               <button
                 className={styles.closeBtn}
                 onClick={handleClose}
@@ -304,16 +271,16 @@ function EventsModal({ isOpen, onClose }) {
                   <IoChevronDown className={`${styles.chevron} ${isMonthsOpen ? styles.chevronOpen : ""}`} />
                 </button>
                 <div className={`${styles.filterList} ${isMonthsOpen ? styles.filterListOpen : ""}`}>
-                  {ACTIVE_MONTH_INDICES.map((mi) => {
-                    const pastOnly = PAST_ONLY_MONTHS.has(mi);
+                  {ACTIVE_MONTHS.map((key) => {
+                    const pastOnly = PAST_ONLY_MONTHS.has(key);
                     return (
-                      <label key={mi} className={`${styles.filterItem} ${pastOnly ? styles.filterItemDisabled : ""}`}>
-                        <span className={`${styles.checkbox} ${activeMonths.includes(mi) ? styles.checkboxChecked : ""} ${pastOnly ? styles.checkboxDisabled : ""}`} />
-                        <span className={styles.filterLabel}>{months[mi]}</span>
+                      <label key={key} className={`${styles.filterItem} ${pastOnly ? styles.filterItemDisabled : ""}`}>
+                        <span className={`${styles.checkbox} ${activeMonths.includes(key) ? styles.checkboxChecked : ""} ${pastOnly ? styles.checkboxDisabled : ""}`} />
+                        <span className={styles.filterLabel}>{monthLabel(key)}</span>
                         <input
                           type="checkbox"
-                          checked={activeMonths.includes(mi)}
-                          onChange={() => !pastOnly && toggleMonth(mi)}
+                          checked={activeMonths.includes(key)}
+                          onChange={() => !pastOnly && toggleMonth(key)}
                           disabled={pastOnly}
                           className={styles.hiddenInput}
                         />
@@ -326,13 +293,13 @@ function EventsModal({ isOpen, onClose }) {
 
             <div className={styles.scrollContent}>
               {eventsByMonth.map((month) => (
-                <div key={month.name} className={styles.monthSection}>
+                <div key={month.key} className={styles.monthSection}>
                   <h3 className={styles.monthTitle}>{month.name}</h3>
                   <div className={styles.eventsGrid}>
                     {month.events.map((event) => (
                       <div
                         key={event.id}
-                        className={`${styles.eventCard} ${isPast(event.endDate) ? styles.eventCardPast : ""}`}
+                        className={`${styles.eventCard} ${isPast(event.end) ? styles.eventCardPast : ""}`}
                       >
                         <div className={styles.eventCardHeader}>
                           <h4 className={styles.eventTitle}>
@@ -345,16 +312,18 @@ function EventsModal({ isOpen, onClose }) {
                           <IoCalendarOutline className={styles.inlineIcon} />
                           {t(`eventsModal.dates.${event.id}`)}
                         </p>
-                        <p className={styles.eventLocation}>
-                          <IoLocationOutline className={styles.inlineIcon} />
-                          {event.location}
-                        </p>
+                        {event.location && (
+                          <p className={styles.eventLocation}>
+                            <IoLocationOutline className={styles.inlineIcon} />
+                            {event.location}
+                          </p>
+                        )}
                         <div className={styles.eventTags}>
                           {event.tags.map((tag) => (
                             <span key={tag} className={styles.eventTag}>{tag}</span>
                           ))}
                         </div>
-                        {isPast(event.endDate) && (
+                        {isPast(event.end) && (
                           <span className={styles.pastLabel}>{t("eventsModal.past")}</span>
                         )}
                       </div>

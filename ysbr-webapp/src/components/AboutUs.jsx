@@ -12,20 +12,9 @@ import slide3 from "../assets/slide3.jpg";
 import slide4 from "../assets/slide4.jpg";
 import slide5 from "../assets/slide5.jpg";
 
-import slide1Music from "../assets/image-music-1.jpg";
-import slide2Music from "../assets/image-music-2.jpg";
-import slide3Music from "../assets/image-music-3.jpg";
-import slide4Music from "../assets/image-music-4.jpg";
-
-import slide1Nature from "../assets/image-nature-1.jpg";
-import slide2Nature from "../assets/image-nature-2.jpg";
-import slide3Nature from "../assets/image-nature-3.jpg";
-import slide4Nature from "../assets/image-nature-4.jpg";
-import slide5Nature from "../assets/image-nature-5.jpg";
-import slide6Nature from "../assets/image-nature-6.jpg";
-
-// Le foto delle gallerie FAM e SPORT vengono auto-importate e ordinate
-// numericamente: basta aggiungere image-fam-N.jpg / image-sport-N.jpg in assets.
+// Le foto delle gallerie vengono auto-importate e ordinate numericamente:
+// basta aggiungere image-fam-N.jpg / image-sport-N.jpg / image-music-N.jpg /
+// image-nature-N.jpg in assets.
 const importSorted = (glob) =>
   Object.keys(glob)
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
@@ -36,6 +25,12 @@ const famImages = importSorted(
 );
 const sportImages = importSorted(
   import.meta.glob("../assets/image-sport-*.jpg", { eager: true, import: "default" })
+);
+const musicImages = importSorted(
+  import.meta.glob("../assets/image-music-*.jpg", { eager: true, import: "default" })
+);
+const natureImages = importSorted(
+  import.meta.glob("../assets/image-nature-*.jpg", { eager: true, import: "default" })
 );
 
 function AboutUs({ items, className = "" }) {
@@ -54,15 +49,8 @@ function AboutUs({ items, className = "" }) {
   const categoryImages = {
     FAM: famImages,
     SPORT: sportImages,
-    MUSICA: [slide1Music, slide2Music, slide3Music, slide4Music],
-    NATURA: [
-      slide1Nature,
-      slide2Nature,
-      slide3Nature,
-      slide4Nature,
-      slide5Nature,
-      slide6Nature,
-    ],
+    MUSICA: musicImages,
+    NATURA: natureImages,
   };
 
   const chipColorScheme = {

@@ -1,7 +1,8 @@
 /*
  * Un giro completo dura --cycle ed è diviso in fasi, sulle stesse percentuali
  * per tutte le animazioni:
- *   0%  - 40%  arriva da sinistra a velocità di crociera e frena deciso al centro
+ *   0%  - 5%   strada vuota
+ *   5%  - 40%  arriva da sinistra a velocità di crociera e frena deciso al centro
  *   40% - 50%  rimbalzo della frenata sulle sospensioni
  *   50% - 56%  saluto: due colpi di clacson con lampeggio del faro
  *   56% - 60%  sgasata
@@ -11,7 +12,7 @@
  * Dentro i keyframes i valori sono scritti per esteso (niente var()), perché
  * Safari ha avuto problemi con le variabili nelle animazioni:
  *   van largo 134px (67px è metà)
- *   arrivo   cubic-bezier(0.33, 0.4, 0.62, 1)   tiene l'andatura, poi frena deciso
+ *   arrivo   cubic-bezier(0.28, 0.42, 0.7, 1)   tiene l'andatura, poi frena deciso
  *   partenza cubic-bezier(0.55, 0, 0.7, 0.65)  da fermo a un'andatura tranquilla
  */
 .track {
@@ -47,9 +48,10 @@
 }
 
 @keyframes drive {
-    0% {
+    0%,
+    5% {
         transform: translateX(-148px);
-        animation-timing-function: cubic-bezier(0.33, 0.4, 0.62, 1);
+        animation-timing-function: cubic-bezier(0.28, 0.42, 0.7, 1);
     }
 
     40% {
@@ -76,9 +78,10 @@
 }
 
 @keyframes roll {
-    0% {
+    0%,
+    5% {
         transform: rotate(0deg);
-        animation-timing-function: cubic-bezier(0.33, 0.4, 0.62, 1);
+        animation-timing-function: cubic-bezier(0.28, 0.42, 0.7, 1);
     }
 
     40% {
@@ -110,7 +113,7 @@
 
 @keyframes suspension {
     0%,
-    35% {
+    36% {
         transform: rotate(0deg) translateY(0);
     }
 
@@ -211,7 +214,7 @@
 
 @keyframes cargo {
     0%,
-    36% {
+    37% {
         transform: translateX(0) rotate(0deg);
     }
 
