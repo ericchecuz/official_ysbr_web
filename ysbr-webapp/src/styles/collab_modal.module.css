@@ -18,6 +18,8 @@
     width: 90%;
     max-width: 520px;
     max-height: 85vh;
+    /* Altezza davvero visibile: su iPhone vh conta lo schermo come se le barre del browser fossero nascoste */
+    max-height: 85dvh;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -139,6 +141,8 @@
     .panel {
         width: 95%;
         max-height: 90vh;
+        /* Altezza davvero visibile: su iPhone vh conta lo schermo come se le barre del browser fossero nascoste */
+        max-height: 90dvh;
     }
 
     .modalHeader {
