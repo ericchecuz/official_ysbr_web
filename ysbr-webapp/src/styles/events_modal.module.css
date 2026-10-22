@@ -440,6 +440,32 @@
     align-items: center;
 }
 
+/* Bottone "Programma completo": come i bottoni su sfondo nero del sito */
+.programLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0.5rem 0 0.75rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--accent-color);
+    border-radius: var(--radius-md);
+    background-color: rgba(232, 50, 138, 0.15);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.programLink:hover {
+    background-color: var(--accent-color);
+}
+
+.programIcon {
+    flex-shrink: 0;
+    font-size: 1.05rem;
+}
+
 .pastLabel {
     position: absolute;
     top: 0.75rem;

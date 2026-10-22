@@ -1,6 +1,12 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { IoClose, IoCalendarOutline, IoLocationOutline, IoChevronDown } from "react-icons/io5";
+import {
+  IoClose,
+  IoCalendarOutline,
+  IoLocationOutline,
+  IoChevronDown,
+  IoDocumentTextOutline,
+} from "react-icons/io5";
 import styles from "../styles/events_modal.module.css";
 import { useLanguage } from "../context/LanguageContext";
 import { useScrollLock } from "../hooks/useScrollLock";
@@ -12,6 +18,8 @@ import { overlayMotion, panelMotion } from "./commons/modalMotion";
  * Il testo della data mostrato nella card è in translations: eventsModal.dates.<id>.
  * "location" è facoltativo: senza, la riga del luogo non compare.
  * Badge facoltativi: collab, tbc (da confermare), soldOut (posti esauriti).
+ * "program" (facoltativo): link al programma completo per lingua, { it, en };
+ * nella card compare il bottone "Programma completo".
  */
 const eventsData = [
   {
@@ -64,6 +72,10 @@ const eventsData = [
     end: "2027-09-25",
     title: "Egypt Kite Trip",
     tags: ["kitesurf", "yoga", "private party"],
+    program: {
+      it: "https://drive.google.com/file/d/1wJRXbxIiy8BXn0IW9FJMLcFqTuruGXx5/view?usp=drive_link",
+      en: "https://drive.google.com/file/d/1MYMt77zDeL8thy0BoB18xxEL-QH9Yywg/view?usp=drive_link",
+    },
   },
 ];
 
@@ -102,7 +114,7 @@ const SEASON_LABEL =
     : seasonYears[0];
 
 function EventsModal({ isOpen, onClose }) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [activeTags, setActiveTags] = useState([]);
   const [activeMonths, setActiveMonths] = useState([]);
   const [timeFilter, setTimeFilter] = useState("upcoming"); // "all" | "upcoming" | "past"
@@ -331,6 +343,18 @@ function EventsModal({ isOpen, onClose }) {
                               <IoLocationOutline className={styles.inlineIcon} />
                               {event.location}
                             </p>
+                          )}
+                          {/* Programma nella lingua del sito, con l'italiano come riserva */}
+                          {event.program && (
+                            <a
+                              className={styles.programLink}
+                              href={event.program[lang] ?? event.program.it}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <IoDocumentTextOutline className={styles.programIcon} />
+                              {t("eventsModal.fullProgram")}
+                            </a>
                           )}
                         </div>
                         <div className={styles.eventTags}>

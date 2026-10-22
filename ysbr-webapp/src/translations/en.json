@@ -88,6 +88,7 @@
     "collab": "collab",
     "tbc": "TBC",
     "soldOut": "SOLD OUT",
+    "fullProgram": "Full program",
     "past": "Ended",
     "empty": "No events found for this filter.",
     "filterByActivity": "Activity",
