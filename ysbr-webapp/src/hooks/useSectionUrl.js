@@ -10,12 +10,25 @@ import { SECTION_IDS, getHeaderOffset, replaceHash, scrollToSection } from "../u
  * scroll iniziale viene ripetuto finché la pagina non si è assestata, a meno
  * che nel frattempo non sia l'utente a muoversi.
  */
-// sectionIds: gli id delle sezioni della pagina. Va passata una costante
-// definita fuori dal componente, altrimenti gli effetti ripartono a ogni render.
-export function useSectionUrl(sectionIds = SECTION_IDS) {
+const NO_OLD_IDS = {};
+
+// Sezione indicata dall'indirizzo, anche con un nome usato in passato.
+// null se non è di questa pagina.
+function sectionFromHash(sectionIds, oldIds) {
+  const hash = window.location.hash.replace("#", "");
+  const id = oldIds[hash] ?? hash;
+  return sectionIds.includes(id) ? id : null;
+}
+
+// sectionIds: gli id delle sezioni della pagina.
+// oldIds (facoltativo): { vecchioNome: idAttuale }, per non rompere i link già
+// condivisi quando una sezione cambia nome; l'indirizzo passa da solo al nuovo.
+// Vanno passate costanti definite fuori dal componente, altrimenti gli effetti
+// ripartono a ogni render.
+export function useSectionUrl(sectionIds = SECTION_IDS, oldIds = NO_OLD_IDS) {
   useEffect(() => {
-    const id = window.location.hash.replace("#", "");
-    if (!sectionIds.includes(id)) return;
+    const id = sectionFromHash(sectionIds, oldIds);
+    if (!id) return;
 
     let active = true;
     const stop = () => {
@@ -39,7 +52,7 @@ export function useSectionUrl(sectionIds = SECTION_IDS) {
       window.removeEventListener("load", jump);
       userEvents.forEach((event) => window.removeEventListener(event, stop));
     };
-  }, [sectionIds]);
+  }, [sectionIds, oldIds]);
 
   // Scrollspy: l'URL mostra sempre la sezione corrente, pronto da copiare
   useEffect(() => {
@@ -83,11 +96,11 @@ export function useSectionUrl(sectionIds = SECTION_IDS) {
   // Hash modificato a mano nella barra degli indirizzi o con avanti/indietro
   useEffect(() => {
     const onHashChange = () => {
-      const id = window.location.hash.replace("#", "");
-      if (sectionIds.includes(id)) scrollToSection(id);
+      const id = sectionFromHash(sectionIds, oldIds);
+      if (id) scrollToSection(id);
     };
 
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
-  }, [sectionIds]);
+  }, [sectionIds, oldIds]);
 }

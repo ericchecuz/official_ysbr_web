@@ -41,20 +41,21 @@ import benPhoto from './assets/kitesurf/ben.jpg';
 // Modulo di iscrizione al viaggio: tutti i bottoni "Prenota" portano qui
 const FORM_URL = 'https://www.cognitoforms.com/YSBR1/KITESAFARI1IscrizioneViaggio';
 
-// Sezioni raggiungibili con un link diretto, es. www.ysbr.it/kite-safari/#quota
+// Sezioni raggiungibili con un link diretto, es. www.ysbr.it/kite-safari/#price.
+// In inglese in entrambe le lingue, come nella home (vedi utils/sections.js)
 const SECTION_IDS = [
-  'viaggio',
-  'vieni-con-noi',
-  'programma',
-  'rotta',
-  'natura',
-  'barca',
-  'a-bordo',
-  'quota',
-  'condizioni',
-  'rimborsi',
+  'trip',
+  'join',
+  'program',
+  'route',
+  'nature',
+  'boat',
+  'crew',
+  'price',
+  'conditions',
+  'refunds',
   'faq',
-  'prenota',
+  'book',
 ];
 
 // Le didascalie (alt) sono nelle traduzioni, nello stesso ordine
@@ -164,7 +165,7 @@ function KiteSafariContent() {
 
               <div className={ui.actions}>
                 <BookButton label={text('ctaBook')} />
-                <a href="#programma" className={ui.buttonSecondary} onClick={goTo('programma')}>
+                <a href="#program" className={ui.buttonSecondary} onClick={goTo('program')}>
                   {text('ctaProgram')}
                 </a>
               </div>
@@ -173,7 +174,7 @@ function KiteSafariContent() {
             </section>
 
             {/* ===== Il viaggio ===== */}
-            <section id="viaggio" className={ui.story}>
+            <section id="trip" className={ui.story}>
               <div className={`${ui.storyGrid} ${styles.grid}`}>
                 <Photos photos={TRIP_PHOTOS} alts={list('tripPhotos')} className={styles.collage} />
                 <div>
@@ -193,7 +194,7 @@ function KiteSafariContent() {
             </section>
 
             {/* ===== Per chi è ===== */}
-            <section id="vieni-con-noi" className={ui.steps}>
+            <section id="join" className={ui.steps}>
               <h2 className={ui.sectionTitle}>{text('joinTitle')}</h2>
               <p className={ui.sectionIntro}>{text('joinIntro')}</p>
               <ul className={`${ui.stepList} ${styles.three}`}>
@@ -210,11 +211,11 @@ function KiteSafariContent() {
             </section>
 
             {/* ===== Programma: una scheda per giorno, con il giorno nella pillola ===== */}
-            <section id="programma" className={ui.prices}>
+            <section id="program" className={ui.prices}>
               <h2 className={ui.sectionTitle}>{text('programTitle')}</h2>
               <p className={`${ui.sectionIntro} ${styles.introLight}`}>
                 {text('programIntro')}{' '}
-                <a href="#condizioni" className={styles.link} onClick={goTo('condizioni')}>
+                <a href="#conditions" className={styles.link} onClick={goTo('conditions')}>
                   {text('programLink')}
                 </a>
               </p>
@@ -234,7 +235,7 @@ function KiteSafariContent() {
             </section>
 
             {/* ===== Rotta ===== */}
-            <section id="rotta" className={ui.community}>
+            <section id="route" className={ui.community}>
               <div className={`${ui.communityGrid} ${styles.grid}`}>
                 <div>
                   <h2 className={ui.blockTitle}>{text('routeTitle')}</h2>
@@ -255,7 +256,7 @@ function KiteSafariContent() {
             </section>
 
             {/* ===== Natura ===== */}
-            <section id="natura" className={ui.prices}>
+            <section id="nature" className={ui.prices}>
               <div className={`${ui.storyGrid} ${styles.grid}`}>
                 <img
                   src={reef}
@@ -283,7 +284,7 @@ function KiteSafariContent() {
             </section>
 
             {/* ===== Barca ===== */}
-            <section id="barca" className={ui.steps}>
+            <section id="boat" className={ui.steps}>
               <span className={`${ui.kicker} ${styles.centerKicker}`}>{text('boatKicker')}</span>
               <h2 className={ui.sectionTitle}>{text('boatTitle')}</h2>
               <p className={ui.sectionIntro}>{text('boatIntro')}</p>
@@ -292,7 +293,7 @@ function KiteSafariContent() {
             </section>
 
             {/* ===== Chi c'è a bordo ===== */}
-            <section id="a-bordo" className={ui.prices}>
+            <section id="crew" className={ui.prices}>
               <h2 className={ui.sectionTitle}>{text('crewTitle')}</h2>
               <div className={`${ui.people} ${styles.crew}`}>
                 {list('crew').map((person) => (
@@ -321,7 +322,7 @@ function KiteSafariContent() {
             </section>
 
             {/* ===== Quota ===== */}
-            <section id="quota" className={ui.steps}>
+            <section id="price" className={ui.steps}>
               <h2 className={ui.sectionTitle}>{text('priceTitle')}</h2>
               <p className={styles.price}>
                 <span className={ui.membersNumber}>{text('price')}</span>
@@ -351,7 +352,7 @@ function KiteSafariContent() {
             </section>
 
             {/* ===== Condizioni: gli stessi riquadri del listino ===== */}
-            <section id="condizioni" className={ui.prices}>
+            <section id="conditions" className={ui.prices}>
               <h2 className={ui.sectionTitle}>{text('conditionsTitle')}</h2>
               <div className={ui.pricesInner}>
                 <PriceList sections={list('conditions')} layout="row" />
@@ -359,7 +360,7 @@ function KiteSafariContent() {
             </section>
 
             {/* ===== Rimborsi ===== */}
-            <section id="rimborsi" className={ui.steps}>
+            <section id="refunds" className={ui.steps}>
               <h2 className={ui.sectionTitle}>{text('refundTitle')}</h2>
               <p className={ui.sectionIntro}>{text('refundIntro')}</p>
               <ul className={`${ui.stepList} ${styles.three}`}>
@@ -388,7 +389,7 @@ function KiteSafariContent() {
             </section>
 
             {/* ===== Prenota ===== */}
-            <section id="prenota" className={ui.steps}>
+            <section id="book" className={ui.steps}>
               <h2 className={ui.sectionTitle}>{text('bookTitle')}</h2>
               <p className={ui.sectionIntro}>{text('bookIntro')}</p>
               <ol className={`${ui.stepList} ${styles.three}`}>

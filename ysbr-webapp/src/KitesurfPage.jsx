@@ -18,8 +18,16 @@ import kiteBeach from './assets/kitesurf/kite-beach.jpg';
 import famBeach from './assets/kitesurf/fam-beach.jpg';
 import benPhoto from './assets/kitesurf/ben.jpg';
 
-// Sezioni raggiungibili con un link diretto, es. www.ysbr.it/kitesurf/#prezzi
-const SECTION_IDS = ['storia', 'come-funziona', 'prezzi', 'faq'];
+// Sezioni raggiungibili con un link diretto, es. www.ysbr.it/kitesurf/#prices.
+// In inglese in entrambe le lingue, come nella home (vedi utils/sections.js)
+const SECTION_IDS = ['story', 'how-it-works', 'prices', 'faq'];
+
+// Nomi usati fino a dicembre 2026: i link già condivisi continuano a funzionare
+const OLD_SECTION_IDS = {
+  storia: 'story',
+  'come-funziona': 'how-it-works',
+  prezzi: 'prices',
+};
 
 // Le didascalie (alt) sono nelle traduzioni, nello stesso ordine
 const GALLERY = [kiteRide, kiteAir, kiteCarve];
@@ -49,7 +57,7 @@ function toArray(value) {
 // scheda Google della scuola.
 function KitesurfContent() {
   const { t } = useLanguage();
-  useSectionUrl(SECTION_IDS);
+  useSectionUrl(SECTION_IDS, OLD_SECTION_IDS);
 
   const text = (key) => t(`kitesurfPage.${key}`);
   const list = (key) => toArray(text(key));
@@ -85,13 +93,13 @@ function KitesurfContent() {
               </ul>
 
               <div className={styles.actions}>
-                <a href="#prezzi" className={styles.buttonPrimary} onClick={goTo('prezzi')}>
+                <a href="#prices" className={styles.buttonPrimary} onClick={goTo('prices')}>
                   {text('ctaPrices')}
                 </a>
                 <a
-                  href="#come-funziona"
+                  href="#how-it-works"
                   className={styles.buttonSecondary}
-                  onClick={goTo('come-funziona')}
+                  onClick={goTo('how-it-works')}
                 >
                   {text('ctaSteps')}
                 </a>
@@ -112,7 +120,7 @@ function KitesurfContent() {
             </section>
 
             {/* ===== Storia e istruttore ===== */}
-            <section id="storia" className={styles.story}>
+            <section id="story" className={styles.story}>
               <div className={styles.storyGrid}>
                 <img
                   src={kiteBeach}
@@ -164,7 +172,7 @@ function KitesurfContent() {
             </section>
 
             {/* ===== Come funziona ===== */}
-            <section id="come-funziona" className={styles.steps}>
+            <section id="how-it-works" className={styles.steps}>
               <h2 className={styles.sectionTitle}>{text('stepsTitle')}</h2>
               <p className={styles.sectionIntro}>{text('stepsIntro')}</p>
               <ol className={styles.stepList}>
@@ -181,7 +189,7 @@ function KitesurfContent() {
             </section>
 
             {/* ===== Listino: qui c'è spazio per affiancare i riquadri ===== */}
-            <section id="prezzi" className={styles.prices}>
+            <section id="prices" className={styles.prices}>
               <h2 className={styles.sectionTitle}>{text('pricesTitle')}</h2>
               <div className={styles.pricesInner}>
                 <PriceList sections={priceSections} layout="row" />
