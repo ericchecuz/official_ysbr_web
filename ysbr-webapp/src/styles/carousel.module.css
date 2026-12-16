@@ -42,7 +42,10 @@
     pointer-events: auto;
 }
 
+/* Centrata: una foto con larghezza massima (ratio) resta più stretta del riquadro */
 .slide img {
+    display: block;
+    margin: 0 auto;
     border-radius: var(--radius-sm);
     width: 100%;
     height: 100%;

@@ -7,6 +7,10 @@
     "kitesurf": {
       "title": "Kitesurf lessons on Lake Como | YSBR Kitesurf School",
       "description": "Kitesurf lessons on Lake Como for beginners and advanced riders, with an IKO instructor and Ventum Kiteboarding gear. Book on WhatsApp with YSBR."
+    },
+    "kiteSafari": {
+      "title": "Red Sea Kite Safari, 18–25 September 2027 | YSBR Fam",
+      "description": "Seven nights on a yacht among the Red Sea islands with the YSBR Fam and Sick Dog Surf: kitesurfing, yoga and boat parties. From Hurghada, 1,290 € per person all-inclusive on board, 24 spots."
     }
   },
   "header": {
@@ -101,11 +105,16 @@
     "dates": {
       "1": "November 7",
       "2": "December 4 — 8",
-      "3": "January 16",
-      "4": "February 20 — 21",
+      "3": "January 23 — 24",
+      "4": "February 27 — 28",
       "5": "April 3",
       "6": "May 8",
-      "7": "September 18 — 25"
+      "7": "September 18 — 25",
+      "8": "January 10",
+      "9": "February 7",
+      "10": "March 5",
+      "11": "March 20 — 21",
+      "12": "April 17 — 18"
     }
   },
   "footer": {
@@ -330,9 +339,243 @@
     ],
     "closing": "Come and give it a go: the FAM is waiting for you on the water!"
   },
+  "kiteSafariPage": {
+    "kicker": "YSBR Fam × Sick Dog Surf",
+    "title": "KITE SAFARI",
+    "subtitle": "on the Red Sea",
+    "lead": "One boat, 24 riders, seven nights chasing the wind among the Red Sea islands.",
+    "highlights": ["18–25 September 2027", "Hurghada, Egypt", "1,290 € per person", "24 spots", "All levels", "YSBR vibes guaranteed"],
+    "ctaBook": "Book your spot",
+    "ctaProgram": "See the program",
+    "gallery": ["Kites and windsurfers on a Red Sea lagoon", "Ben kiting with a passenger on his back", "Shaded deck of the yacht, with sea view"],
+    "tripTitle": "THE TRIP",
+    "trip": "Turquoise lagoons, warm water, steady wind and no crowds. We kite from sunrise to sunset, come back on board, eat together and dance under the stars, between desert and sea.",
+    "tripQuote": "Fam, nature and fun, immersed in a one-of-a-kind natural setting.",
+    "tripOutro": "It's the YSBR Fam's first trip outside Europe. We planned it with Sick Dog Surf, who have been running kite safaris on the Red Sea since 2015 with their own team and fleet.",
+    "activities": ["Kitesurf", "Yoga", "Boat party", "Snorkeling", "SUP", "Wakeboard"],
+    "tripPhotos": ["Beach and lagoon with a kite in the air", "Kiter riding at sunset", "The group on board, seen from above", "Kitesurf jump"],
+    "joinTitle": "COME WITH US",
+    "joinIntro": "Just starting out or an experienced rider, there's a spot for you. The instructors adapt lessons and coaching to everyone's level and are with you all week long.",
+    "joinCards": [
+      {
+        "icon": "kite",
+        "title": "Kiters",
+        "text": "Secret spots that are otherwise hard to reach, long sessions, new skills and new tricks to take home."
+      },
+      {
+        "icon": "learn",
+        "title": "Learners",
+        "text": "Shallow lagoons and steady wind: a safe and relaxed place to learn the basics or build on your experience."
+      },
+      {
+        "icon": "relax",
+        "title": "Non-kiters",
+        "text": "Everyone is welcome: relax on the sundeck with 360° sea views, boat parties (and maybe on the beach) on several evenings, snorkeling, SUP, wakeboard and yoga. Plus all the energy of the Fam."
+      }
+    ],
+    "noWindTitle": "No wind?",
+    "noWindText": "Wakeboard, snorkeling, SUP, yoga lessons, DJ sets. Zero boredom.",
+    "programTitle": "PROGRAM",
+    "programIntro": "18–25 September 2027. Kite outings for all levels all week long, with private lessons at an extra cost.",
+    "programLink": "See the conditions",
+    "program": [
+      {
+        "day": "Day 1 · Sat 18",
+        "title": "Welcome on board",
+        "text": "Check-in at 12:00 at Hurghada marina, cabins ready from 13:00. Arriving earlier? Come aboard and wait in the common areas."
+      },
+      {
+        "day": "Day 2 · Sun 19",
+        "title": "We set sail",
+        "text": "Early in the morning we head for the first kite spot, as soon as the Coast Guard gives the green light."
+      },
+      {
+        "day": "Days 3–6 · Mon 20 – Thu 23",
+        "title": "Kite safari & boat party",
+        "text": "Kiting from sunrise to sunset and boat parties among the most remote islands of the Red Sea."
+      },
+      {
+        "day": "Day 7 · Fri 24",
+        "title": "Last session & closing party",
+        "text": "Last session in the morning, back to the marina in the afternoon (around 17:30) and a big closing party, YSBR Fam style. The last night is spent in port."
+      },
+      {
+        "day": "Day 8 · Sat 25",
+        "title": "Relax & departure",
+        "text": "Check-out around 12:00 to leave the boat to the crew."
+      }
+    ],
+    "transferTitle": "Transfers included",
+    "transferText": "Hurghada airport – marina, both ways.",
+    "routeTitle": "THE ROUTE",
+    "route": [
+      "We leave from and return to Hurghada marina. The spots include the Giftun, Tawila, Gubal, Geisum, Heimat and Ashrafi islands, with turquoise lagoons and calm water, perfect for kiting.",
+      "We won't see them all: we'll choose the route based on the wind."
+    ],
+    "routeMapAlt": "Map of the route: from Hurghada heading north, among the Giftun, Tawila, Gubal, Geisum, Heimat and Ashrafi islands",
+    "natureTitle": "NATURE",
+    "natureQuote": "The Red Sea is a marine park. We are guests.",
+    "natureRules": [
+      "Don't touch or step on the coral: get in and out of the water from sandy areas.",
+      "Reef-safe sunscreen. Even better: a lycra top and a hat.",
+      "No plastic in the sea: bring your own bottle, and whatever comes on board goes back to shore.",
+      "Fish, turtles and dolphins are watched from a distance: no chasing, no feeding.",
+      "The flight is the most polluting part of the trip: if you can, choose a direct one."
+    ],
+    "natureNote": "The marine park fee is included in the price.",
+    "naturePhotoAlt": "Sea turtle over the Red Sea coral reef, in Egypt",
+    "boatKicker": "The boat",
+    "boatTitle": "HEAVEN LIBERTY",
+    "boatIntro": "Yacht refurbished in 2024: 12 cabins with twin beds that can be pushed together (perfect for couples too) and 2 suites. All with air conditioning and a private bathroom with shower.",
+    "boatNote": "On board: restaurant with TV, bar, dedicated kite gear area, sundeck and chill zone.",
+    "boatPhotos": ["The Heaven Liberty yacht at anchor", "Cabin with twin beds", "Chill zone on the upper deck", "Indoor lounge with sofas", "Dining room"],
+    "crewTitle": "WHO'S ON BOARD",
+    "crew": [
+      {
+        "name": "Alessandro",
+        "role": "President, YESBRO ASD",
+        "fact": "Kiting since 2017",
+        "bio": "Founder of the Fam."
+      },
+      {
+        "name": "Ben",
+        "role": "FAM instructor",
+        "fact": "IKO certified",
+        "bio": "Whole days on the water. He guides you from your first rides to jumps and freestyle."
+      },
+      {
+        "name": "Sick Dog Surf",
+        "role": "Local operator",
+        "fact": "Own team and fleet",
+        "bio": "Running kite safaris on the Red Sea since 2015. Also on board: a European Kite Tour Leader, with a support boat and rescue service."
+      }
+    ],
+    "crewClosing": "And then there's you, with the rest of the Fam!",
+    "priceTitle": "THE PRICE",
+    "price": "1,290 €",
+    "priceLabel": "per person · all-inclusive on board",
+    "includedTitle": "What's included",
+    "included": [
+      {
+        "icon": "boat",
+        "title": "Trip",
+        "items": [
+          "7 nights on board in a double cabin",
+          "Transfers to and from the airport",
+          "Marine park fee and crew tips"
+        ]
+      },
+      {
+        "icon": "food",
+        "title": "Food & drinks",
+        "items": [
+          "Full board: breakfast, lunch and dinner",
+          "Unlimited snacks, soft drinks, tea and coffee",
+          "Drinks"
+        ]
+      },
+      {
+        "icon": "activity",
+        "title": "Activities",
+        "items": [
+          "No wind: wakeboard, snorkeling and SUP",
+          "Yoga lessons",
+          "Boat parties on several evenings"
+        ]
+      },
+      {
+        "icon": "support",
+        "title": "Support",
+        "items": [
+          "Expert team on board, with a European Kite Tour Leader",
+          "Support boat, rescue service and beach assistance",
+          "YSBR Fam sports insurance"
+        ]
+      }
+    ],
+    "membershipTitle": "YSBR Fam 2027 membership included",
+    "membershipText": "It gives you access to the trip and to the community: events, activities and trips reserved for members.",
+    "conditionsTitle": "CONDITIONS",
+    "conditions": [
+      {
+        "title": "Not included",
+        "entries": [
+          { "icon": "flight", "price": "Flights", "note": "To Hurghada: write to us, we can help you book" },
+          { "icon": "document", "price": "Visa", "note": "Egyptian entry visa, paid on arrival" },
+          { "icon": "shield", "price": "Insurance", "note": "Personal travel and health insurance" }
+        ]
+      },
+      {
+        "title": "Kite lessons (extra)",
+        "entries": [
+          { "icon": "time", "price": "65 €", "note": "Single lesson (1h), for beginners and advanced riders" },
+          { "icon": "package", "price": "360 €", "note": "Zero to Hero package (about\u00a06h)" }
+        ]
+      },
+      {
+        "title": "Payment",
+        "sum": true,
+        "entries": [
+          { "icon": "card", "price": "645 €", "note": "50% deposit when you book, to secure your spot" },
+          { "icon": "calendar", "price": "645 €", "note": "50% balance by 15 July 2027" }
+        ]
+      }
+    ],
+    "refundTitle": "REFUNDS",
+    "refundIntro": "If you can't come anymore",
+    "refunds": [
+      { "amount": "100%", "when": "By 15 March 2027", "text": "Full refund" },
+      { "amount": "30%", "when": "From 16 March to 15 June 2027", "text": "Partial refund" },
+      { "amount": "0%", "when": "From 16 June 2027", "text": "No refund" }
+    ],
+    "refundSwapTitle": "Found someone to take your spot?",
+    "refundSwapText": "100% refund, even after these dates.",
+    "faqTitle": "FREQUENTLY ASKED QUESTIONS",
+    "faq": [
+      {
+        "question": "Travelling solo?",
+        "answer": "We'll pair you with another rider in a double cabin. If you want to share it with someone in particular, tell us when you book."
+      },
+      {
+        "question": "Can I rent the gear?",
+        "answer": "Yes, rental is available. Let us know when you sign up."
+      },
+      {
+        "question": "What insurance do I have?",
+        "answer": "The YSBR Fam sports insurance is included: cover in case of injury and for medical expenses. Personal travel and health insurance is not included and is strongly recommended. Check that it also covers kitesurfing (e.g. Europ Assistance)."
+      },
+      {
+        "question": "Arriving early or leaving late?",
+        "answer": "Arriving on Friday 17 September: you'll need a hotel. In El Gouna (Three Corners Rihana + kiting at Makani Beach Club) or in Hurghada (Marlin Inn, Marriott). Night or dawn flight on Saturday 25 September: better to book a hotel in Hurghada with late check-out and a beach, or a beach club (e.g. Playkite), rather than waiting on the boat."
+      },
+      {
+        "question": "What do I need before leaving?",
+        "answer": "A passport valid for at least 6 months after your return. Entry visa: paid on arrival. Flights not included: we'll help you book them. All the practical info comes after booking."
+      }
+    ],
+    "bookTitle": "BOOK",
+    "bookIntro": "24 spots. When they're gone, they're gone.",
+    "bookSteps": [
+      {
+        "title": "Fill in the form",
+        "text": "Your details, who you want to share the cabin with, dietary needs or allergies, any lessons."
+      },
+      {
+        "title": "Pay the deposit",
+        "text": "645 € via PayPal or bank transfer: the spot is yours."
+      },
+      {
+        "title": "Pay the balance",
+        "text": "645 € by 15 July 2027."
+      }
+    ],
+    "contactsTitle": "Contacts",
+    "closing": "See you on board! YESSBROO",
+    "credits": "Kite Safari organized by YSBR Fam in collaboration with Sick Dog Surf, local operator in Egypt."
+  },
   "privacy": {
     "title": "PRIVACY & COOKIE POLICY",
-    "lastUpdate": "Last updated: October 2026",
+    "lastUpdate": "Last updated: December 2026",
     "sections": [
       {
         "title": "Data Controller",
@@ -340,15 +583,15 @@
       },
       {
         "title": "Data collected",
-        "body": "This website does not directly collect personal data from users through proprietary tracking systems or registration areas.\n\nThe association membership form is managed by Cognitoforms, a third-party service subject to its own privacy policy.\n\nThe site also provides a \"Collaborate\" form that lets you send a message (name, email and text) through your own email client: the data entered is sent only via email to the association and is not stored by the site."
+        "body": "This website does not directly collect personal data from users through proprietary tracking systems or registration areas.\n\nThe membership and trip registration forms are managed through Cognito Forms (Cognito, LLC), a third-party service subject to its own privacy policy, which stores data in the United States.\n\nThe Kite Safari registration form collects personal and contact details, passport-related data, cabin preferences, level and experience in water activities, dietary needs, allergies and any medical conditions to report. With the consent given in the form, this data is processed to organize the trip, activate the YSBR Fam membership and insurance cover, and handle formalities with local authorities. For the same purposes it may be shared with Sick Dog Surf, organizing partner of the trip in Egypt.\n\nThe site also provides a \"Collaborate\" form that lets you send a message (name, email and text) through your own email client: the data entered is sent only via email to the association and is not stored by the site."
       },
       {
         "title": "Cookies",
-        "body": "This site does not use profiling or marketing cookies. Only technical cookies strictly necessary for the hosting server (Aruba S.p.A.) operation may be present. These do not require user consent under Art. 122 of the Italian Privacy Code."
+        "body": "This site does not use profiling, marketing or analytics cookies. Only technical cookies strictly necessary for the hosting server (Aruba S.p.A.) operation may be present. These do not require user consent under Art. 122 of the Italian Privacy Code.\n\nThe language chosen by the user is remembered in the browser's local storage (localStorage): the information stays on the device, is not sent to the association and can be deleted from the browser settings.\n\nAs only technical tools are used, the site does not show a cookie consent banner."
       },
       {
         "title": "Third-party services",
-        "body": "The site uses the following external services:\n\n• Cognitoforms — for the membership registration form\n• Instagram and WhatsApp — external links to the association's profiles"
+        "body": "The site uses the following external services:\n\n• Cognito Forms — for the membership and trip registration forms\n• Google Drive — for the association's documents (statute, safeguarding)\n• Instagram and WhatsApp — external links to the association's profiles\n\nThey are all links: these services open only when the user selects them, and from that moment their own privacy policies apply."
       },
       {
         "title": "Server logs",
@@ -356,7 +599,7 @@
       },
       {
         "title": "User rights",
-        "body": "Under EU Regulation 2016/679 (GDPR), users have the right to access their personal data, request its rectification or deletion, restrict its processing, and object to its processing. To exercise these rights, please contact the Data Controller at the email address indicated above."
+        "body": "Under EU Regulation 2016/679 (GDPR), users have the right to access their personal data, request its rectification or deletion, restrict its processing, object to its processing and withdraw their consent at any time. They may also lodge a complaint with the Italian Data Protection Authority (Garante per la protezione dei dati personali). To exercise these rights, please contact the Data Controller at the email address indicated above."
       },
       {
         "title": "Changes to this policy",

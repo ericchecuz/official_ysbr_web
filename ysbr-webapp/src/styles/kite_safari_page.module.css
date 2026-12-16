@@ -1,0 +1,317 @@
+/*
+ * Pagina del Kite Safari. Titoli, card, foto, pillole e bottoni arrivano dalla
+ * pagina kitesurf (kitesurf_page.module.css): qui c'è solo quello che lì manca.
+ *
+ * I ritocchi a una classe di quella pagina sono scritti con il nome del tag
+ * davanti (es. "div.grid"): così vincono sempre, qualunque sia l'ordine in cui
+ * il browser carica i due fogli di stile.
+ */
+
+/* Due colonne senza il margine per il blocco che nella pagina kitesurf segue */
+div.grid {
+    margin-bottom: 0;
+}
+
+/* Pillole allineate al testo invece che centrate */
+ul.pills {
+    justify-content: flex-start;
+}
+
+/* Introduzione sotto il titolo nelle sezioni bianche: là esiste solo su nero */
+p.introLight {
+    color: rgba(0, 0, 0, 0.75);
+}
+
+/* Link nel testo, come quelli del footer */
+.link {
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--accent-color);
+}
+
+/* Card a tre a tre (quelle di "Come funziona" sono quattro) */
+ul.three,
+ol.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 1200px;
+}
+
+/* Icona al posto del numero, grande uguale */
+.stepIcon {
+    font-size: 3rem;
+    color: var(--accent-color);
+}
+
+/* ===== Riquadro rosa col bordo fucsia, come quello della Surf House ===== */
+
+.box {
+    max-width: 1200px;
+    margin: 2.25rem auto 0;
+    padding: 1.75rem 2rem;
+    border: 2px solid var(--accent-color);
+    border-radius: var(--radius-lg);
+    background: rgba(232, 50, 138, 0.08);
+    box-sizing: border-box;
+    text-align: center;
+    color: #000;
+}
+
+.boxTitle {
+    margin: 0;
+    font-family: var(--font-family-titles);
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    line-height: 1.15;
+    text-transform: uppercase;
+}
+
+.boxText {
+    margin: 0.6rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: rgba(0, 0, 0, 0.75);
+}
+
+/* Nelle sezioni nere */
+.boxDark {
+    color: #fff;
+}
+
+.boxDark .boxText {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* ===== Il viaggio: una foto grande e tre piccole sotto ===== */
+
+.collage {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.collage img:first-child {
+    grid-column: 1 / -1;
+}
+
+.collage img + img {
+    aspect-ratio: 1;
+}
+
+/* ===== Programma: tre giorni sopra, due sotto ===== */
+
+.days {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2.25rem 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+li.day {
+    grid-column: span 2;
+    max-width: none;
+}
+
+li.day:nth-child(n + 4) {
+    grid-column: span 3;
+}
+
+.dayTitle {
+    margin: 0;
+    font-family: var(--font-family-titles);
+    font-size: 1.5rem;
+    line-height: 1.15;
+    text-transform: uppercase;
+    color: #000;
+}
+
+/* ===== Rotta: la mappa si vede tutta, senza tagli ai lati ===== */
+
+img.map {
+    aspect-ratio: 1000 / 709;
+}
+
+/* ===== Natura: regole con il numero nel carattere dei titoli ===== */
+
+.rules {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rule {
+    display: flex;
+    gap: 0.9rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: rgba(0, 0, 0, 0.75);
+}
+
+.ruleNumber {
+    flex: 0 0 1.4rem;
+    font-family: var(--font-family-titles);
+    font-size: 1.7rem;
+    line-height: 1;
+    color: var(--accent-color);
+}
+
+p.note {
+    margin: 1.5rem 0 0;
+    font-weight: 700;
+    color: #000;
+}
+
+/* ===== Barca: la foto grande vale quattro piccole ===== */
+
+span.centerKicker,
+p.centerKicker {
+    display: block;
+    margin: 0 0 0.75rem;
+    text-align: center;
+}
+
+.boatPhotos {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1.25rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.boatPhotos img:first-child {
+    grid-row: span 2;
+    height: 100%;
+}
+
+p.boatNote {
+    margin: 2.25rem auto 0;
+}
+
+p.crewClosing {
+    margin-top: 3.5rem;
+}
+
+/* ===== Quota: prezzo grande come il numero dei tesserati, poi cosa è incluso ===== */
+
+.price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    margin: -1rem 0 3rem;
+    text-align: center;
+}
+
+/* Voci dentro la card di ogni categoria, col pallino della finestra "Cosa ti aspetta" */
+.included {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.included li {
+    position: relative;
+    padding-left: 1.15rem;
+    line-height: 1.45;
+}
+
+.included li::before {
+    content: "";
+    position: absolute;
+    top: 0.5em;
+    left: 0;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--accent-color);
+}
+
+/* ===== Chiusura ===== */
+
+div.finale {
+    margin-top: 0;
+}
+
+.credits {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-align: center;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 1024px) {
+    .days {
+        grid-template-columns: 1fr;
+        max-width: 760px;
+    }
+
+    li.day,
+    li.day:nth-child(n + 4) {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 900px) {
+    ul.three,
+    ol.three {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+    }
+}
+
+@media (max-width: 768px) {
+    .box {
+        margin-top: 1.5rem;
+        padding: 1.5rem 1.25rem;
+    }
+
+    .boxText,
+    .rule {
+        font-size: 1rem;
+    }
+
+    .price {
+        margin: -0.5rem 0 2rem;
+    }
+
+    .boatPhotos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .boatPhotos img:first-child {
+        grid-row: auto;
+        grid-column: 1 / -1;
+        height: auto;
+    }
+
+    p.boatNote {
+        margin-top: 1.75rem;
+    }
+
+    p.crewClosing {
+        margin-top: 2.5rem;
+    }
+}
+
+/* Telefoni molto piccoli: etichetta dei giorni e nomi più stretti, per non tagliarli */
+@media (max-width: 350px) {
+    li.day > span {
+        padding: 0.45rem 0.7rem;
+        letter-spacing: 0;
+    }
+
+    .crew h3 {
+        font-size: 1.5rem;
+    }
+}

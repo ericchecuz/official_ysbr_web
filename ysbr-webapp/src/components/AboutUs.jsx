@@ -14,11 +14,28 @@ import slide5 from "../assets/slide5.jpg";
 
 // Le foto delle gallerie vengono auto-importate e ordinate numericamente:
 // basta aggiungere image-fam-N.jpg / image-sport-N.jpg / image-music-N.jpg /
-// image-nature-N.jpg in assets.
+// image-nature-N.jpg in assets. N è anche il numero mostrato nella slideshow.
+//
+// Le foto riempiono il riquadro e quello che avanza viene tagliato, di norma in
+// parti uguali sopra e sotto. FRAMING corregge le foto verticali dove così si
+// perderebbero teste o piedi:
+//   y:     quale parte tenere (0% = in alto, 100% = in basso)
+//   ratio: larghezza massima rispetto all'altezza, quando la figura intera non ci
+//          starebbe: la foto resta un po' più stretta del riquadro
+const FRAMING = {
+  "image-fam-5.jpg": { y: "24%" },
+  "image-fam-14.jpg": { y: "8%" },
+  "image-fam-15.jpg": { y: "12%" },
+  "image-sport-4.jpg": { y: "71%", ratio: 1.47 },
+  "image-sport-18.jpg": { y: "86%", ratio: 1.07 },
+  "image-nature-11.jpg": { y: "85%" },
+  "image-nature-12.jpg": { y: "72%" },
+};
+
 const importSorted = (glob) =>
   Object.keys(glob)
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-    .map((key) => glob[key]);
+    .map((key) => ({ src: glob[key], ...FRAMING[key.split("/").pop()] }));
 
 const famImages = importSorted(
   import.meta.glob("../assets/image-fam-*.jpg", { eager: true, import: "default" })
@@ -92,7 +109,7 @@ function AboutUs({ items, className = "" }) {
   // entra già con l'immagine pronta, invece che vuoto mentre la scarica
   useEffect(() => {
     Object.values(categoryImages).forEach((images) => {
-      if (images[0]) new Image().src = images[0];
+      if (images[0]) new Image().src = images[0].src;
     });
     // categoryImages è ricostruito a ogni render ma il contenuto è fisso
     // eslint-disable-next-line react-hooks/exhaustive-deps

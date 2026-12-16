@@ -16,10 +16,10 @@ import { overlayMotion, panelMotion } from "./commons/modalMotion";
  * Calendario della stagione. Ogni evento ha inizio e fine con l'anno, perché
  * una stagione attraversa il capodanno (es. novembre 2026 -> settembre 2027).
  * Il testo della data mostrato nella card è in translations: eventsModal.dates.<id>.
- * "location" è facoltativo: senza, la riga del luogo non compare.
+ * "location" è facoltativo: senza, la riga del luogo non compare ("TBD" = da definire).
  * Badge facoltativi: collab, tbc (da confermare), soldOut (posti esauriti).
- * "program" (facoltativo): link al programma completo per lingua, { it, en };
- * nella card compare il bottone "Programma completo".
+ * "page" (facoltativo): pagina del sito dedicata all'evento; nella card compare
+ * il bottone "Programma completo", che la apre nella lingua scelta.
  */
 const eventsData = [
   {
@@ -39,31 +39,75 @@ const eventsData = [
     tags: ["snowboard", "ski", "snowkite", "chalet", "private party"],
   },
   {
+    id: 8,
+    start: "2027-01-10",
+    end: "2027-01-10",
+    title: "SNOW SHUTTLE con Sbanda Brianza",
+    location: "Corvatsch (CH)",
+    tags: ["snowboard", "ski"],
+  },
+  {
     id: 3,
-    start: "2027-01-16",
-    end: "2027-01-16",
-    title: "NIGHT OUT vol4",
-    tags: ["trekking", "bivaccata", "ciaspolata"],
+    start: "2027-01-23",
+    end: "2027-01-24",
+    title: "NIGHT OUT #4 Winter edition",
+    location: "Val Tartano (SO)",
+    tags: ["bivaccata", "ciaspolata", "trekking"],
+  },
+  {
+    id: 9,
+    start: "2027-02-07",
+    end: "2027-02-07",
+    title: "NIGHT SNOW SHUTTLE con Sbanda Brianza",
+    location: "Aprica (SO)",
+    tags: ["snowboard", "ski"],
   },
   {
     id: 4,
-    start: "2027-02-20",
-    end: "2027-02-21",
-    title: "Snow'N'Funky Trip",
-    tags: ["snowboard", "ski", "snowkite", "camping", "party"],
+    start: "2027-02-27",
+    end: "2027-02-28",
+    title: "MADNESS",
+    location: "Madesimo (SO)",
+    tags: ["snowboard", "ski", "snowkite", "scialpinismo", "camping", "party", "private party"],
+  },
+  {
+    id: 10,
+    start: "2027-03-05",
+    end: "2027-03-05",
+    title: "BAILE 3000",
+    location: "NAMA Milano",
+    tags: ["party"],
+  },
+  {
+    id: 11,
+    start: "2027-03-20",
+    end: "2027-03-21",
+    title: "NIGHT OUT #5 Yoga session",
+    location: "TBD",
+    tags: ["bivaccata", "trekking", "yoga"],
   },
   {
     id: 5,
     start: "2027-04-03",
     end: "2027-04-03",
     title: "YSBR BDAY",
-    tags: ["party", "balance game", "Sìstand"],
+    location: "Milano",
+    tags: ["party", "balance game"],
+  },
+  {
+    id: 12,
+    start: "2027-04-17",
+    end: "2027-04-18",
+    title: "NIGHT OUT #6 Yoga session",
+    location: "TBD",
+    tags: ["bivaccata", "trekking", "yoga"],
   },
   {
     id: 6,
     start: "2027-05-08",
     end: "2027-05-08",
     title: "Maremma Wild Camp",
+    location: "Marina di Grosseto (GR)",
     tags: ["kitesurf", "yoga", "climbing", "camping", "party"],
   },
   {
@@ -71,11 +115,9 @@ const eventsData = [
     start: "2027-09-18",
     end: "2027-09-25",
     title: "Egypt Kite Trip",
+    location: "Hurghada (EG)",
     tags: ["kitesurf", "yoga", "private party"],
-    program: {
-      it: "https://drive.google.com/file/d/1wJRXbxIiy8BXn0IW9FJMLcFqTuruGXx5/view?usp=drive_link",
-      en: "https://drive.google.com/file/d/1MYMt77zDeL8thy0BoB18xxEL-QH9Yywg/view?usp=drive_link",
-    },
+    page: "/kite-safari/",
   },
 ];
 
@@ -344,14 +386,8 @@ function EventsModal({ isOpen, onClose }) {
                               {event.location}
                             </p>
                           )}
-                          {/* Programma nella lingua del sito, con l'italiano come riserva */}
-                          {event.program && (
-                            <a
-                              className={styles.programLink}
-                              href={event.program[lang] ?? event.program.it}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
+                          {event.page && (
+                            <a className={styles.programLink} href={`${event.page}?lang=${lang}`}>
                               <IoDocumentTextOutline className={styles.programIcon} />
                               {t("eventsModal.fullProgram")}
                             </a>

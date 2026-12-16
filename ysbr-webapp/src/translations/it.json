@@ -7,6 +7,10 @@
     "kitesurf": {
       "title": "Corsi di kitesurf sul Lago di Como | YSBR Kitesurf School",
       "description": "Lezioni di kitesurf sul Lago di Como per principianti e avanzati, con istruttore IKO e attrezzatura Ventum Kiteboarding. Prenota su WhatsApp con YSBR."
+    },
+    "kiteSafari": {
+      "title": "Kite Safari sul Mar Rosso, 18–25 settembre 2027 | YSBR Fam",
+      "description": "Sette notti in yacht tra le isole del Mar Rosso con la YSBR Fam e Sick Dog Surf: kitesurf, yoga e boat party. Da Hurghada, 1.290 € a persona all-inclusive a bordo, 24 posti."
     }
   },
   "header": {
@@ -101,11 +105,16 @@
     "dates": {
       "1": "7 Novembre",
       "2": "4 — 8 Dicembre",
-      "3": "16 Gennaio",
-      "4": "20 — 21 Febbraio",
+      "3": "23 — 24 Gennaio",
+      "4": "27 — 28 Febbraio",
       "5": "3 Aprile",
       "6": "8 Maggio",
-      "7": "18 — 25 Settembre"
+      "7": "18 — 25 Settembre",
+      "8": "10 Gennaio",
+      "9": "7 Febbraio",
+      "10": "5 Marzo",
+      "11": "20 — 21 Marzo",
+      "12": "17 — 18 Aprile"
     }
   },
   "footer": {
@@ -330,9 +339,243 @@
     ],
     "closing": "Vieni a provare: la FAM ti aspetta in acqua!"
   },
+  "kiteSafariPage": {
+    "kicker": "YSBR Fam × Sick Dog Surf",
+    "title": "KITE SAFARI",
+    "subtitle": "sul Mar Rosso",
+    "lead": "Una barca, 24 rider, sette notti a caccia di vento tra le isole del Mar Rosso.",
+    "highlights": ["18–25 settembre 2027", "Hurghada, Egitto", "1.290 € a persona", "24 posti", "Tutti i livelli", "Vibes garantite YSBR"],
+    "ctaBook": "Prenota il tuo posto",
+    "ctaProgram": "Vedi il programma",
+    "gallery": ["Kite e windsurf su una laguna del Mar Rosso", "Ben in kite con una passeggera sulla schiena", "Ponte ombreggiato dello yacht, con vista mare"],
+    "tripTitle": "IL VIAGGIO",
+    "trip": "Lagune turchesi, acqua calda, vento costante e niente folla. Si esce in kite dall'alba al tramonto, si torna a bordo, si mangia insieme e si balla sotto le stelle, tra deserto e mare.",
+    "tripQuote": "Fam, natura e divertimento, immersi in un ambiente naturale unico.",
+    "tripOutro": "È il primo viaggio della YSBR Fam fuori dall'Europa. Lo abbiamo pensato con Sick Dog Surf, che organizza kite safari sul Mar Rosso dal 2015 con team e flotta propri.",
+    "activities": ["Kitesurf", "Yoga", "Boat party", "Snorkeling", "SUP", "Wakeboard"],
+    "tripPhotos": ["Spiaggia e laguna con un kite in volo", "Kiter in planata al tramonto", "Il gruppo a bordo, visto dall'alto", "Salto con il kite"],
+    "joinTitle": "VIENI CON NOI",
+    "joinIntro": "Alle prime armi o rider esperto, c'è posto per te. Gli istruttori adattano lezioni e coaching al livello di ognuno e ti seguono per tutta la settimana.",
+    "joinCards": [
+      {
+        "icon": "kite",
+        "title": "Kiter",
+        "text": "Secret Spot altrimenti difficili da raggiungere, sessioni lunghe, nuove skill e nuovi trick da portare a casa."
+      },
+      {
+        "icon": "learn",
+        "title": "Chi vuole imparare",
+        "text": "Lagune basse e vento costante: l'ambiente sicuro e rilassato per imparare le basi o consolidare l'esperienza."
+      },
+      {
+        "icon": "relax",
+        "title": "Chi non fa kite",
+        "text": "Tutti sono i benvenuti: relax sul sundeck con vista mare a 360°, boat party (e magari in spiaggia) in più serate, snorkeling, SUP, wakeboard e yoga. Più tutta l'energia della Fam."
+      }
+    ],
+    "noWindTitle": "Niente vento?",
+    "noWindText": "Wakeboard, snorkeling, SUP, lezioni di yoga, DJ set. Zero noia.",
+    "programTitle": "PROGRAMMA",
+    "programIntro": "18–25 settembre 2027. Tutta la settimana uscite in kite per tutti i livelli, con lezioni private a parte.",
+    "programLink": "Vedi le condizioni",
+    "program": [
+      {
+        "day": "Giorno 1 · Sab 18",
+        "title": "Benvenuti a bordo",
+        "text": "Check-in alle 12:00 in marina di Hurghada, cabine pronte dalle 13:00. Arrivi prima? Sali a bordo e aspetta nelle aree comuni."
+      },
+      {
+        "day": "Giorno 2 · Dom 19",
+        "title": "Si salpa",
+        "text": "Di prima mattina si parte verso il primo kite spot, appena la Guardia Costiera dà l'ok."
+      },
+      {
+        "day": "Giorni 3–6 · Lun 20 – Gio 23",
+        "title": "Kite safari & boat party",
+        "text": "Kite dall'alba al tramonto e boat party tra le isole più remote del Mar Rosso."
+      },
+      {
+        "day": "Giorno 7 · Ven 24",
+        "title": "Last session & closing party",
+        "text": "Ultima session al mattino, rientro in marina nel pomeriggio (verso le 17:30) e grande festa di chiusura, YSBR Fam style. L'ultima notte si dorme in porto."
+      },
+      {
+        "day": "Giorno 8 · Sab 25",
+        "title": "Relax & partenza",
+        "text": "Check-out verso le 12:00 per lasciare la barca all'equipaggio."
+      }
+    ],
+    "transferTitle": "Transfer inclusi",
+    "transferText": "Aeroporto di Hurghada – marina, andata e ritorno.",
+    "routeTitle": "LA ROTTA",
+    "route": [
+      "Partenza e rientro dalla marina di Hurghada. Tra gli spot: le isole Giftun, Tawila, Gubal, Geisum, Heimat e Ashrafi, con lagune turchesi e acqua calma, perfette per il kite.",
+      "Non li vedremo tutti, decideremo la rotta in base al vento."
+    ],
+    "routeMapAlt": "Mappa della rotta: da Hurghada verso nord, tra le isole Giftun, Tawila, Gubal, Geisum, Heimat e Ashrafi",
+    "natureTitle": "NATURA",
+    "natureQuote": "Il Mar Rosso è un parco marino. Noi siamo ospiti.",
+    "natureRules": [
+      "Il corallo non si tocca e non si calpesta: entra ed esci dall'acqua dalle zone di sabbia.",
+      "Crema solare reef-safe. Ancora meglio: lycra e cappello.",
+      "Niente plastica in mare: borraccia personale, e quello che sale a bordo torna a terra.",
+      "Pesci, tartarughe e delfini si guardano da lontano: niente inseguimento, niente cibo.",
+      "Il volo è la parte del viaggio che inquina di più: se puoi, scegli un volo diretto."
+    ],
+    "natureNote": "La tassa del parco marino è inclusa nella quota.",
+    "naturePhotoAlt": "Tartaruga marina sulla barriera corallina del Mar Rosso, in Egitto",
+    "boatKicker": "La barca",
+    "boatTitle": "HEAVEN LIBERTY",
+    "boatIntro": "Yacht rinnovato nel 2024: 12 cabine con letti singoli avvicinabili (perfette anche per le coppie) e 2 suite. Tutte con aria condizionata e bagno privato con doccia.",
+    "boatNote": "A bordo: ristorante con TV, bar, area dedicata all'attrezzatura kite, sundeck e zona chill.",
+    "boatPhotos": ["Lo yacht Heaven Liberty all'ancora", "Cabina con letti singoli", "Zona chill sul ponte superiore", "Salone interno con divani", "Sala ristorante"],
+    "crewTitle": "CHI C'È A BORDO",
+    "crew": [
+      {
+        "name": "Alessandro",
+        "role": "Presidente YESBRO ASD",
+        "fact": "In kite dal 2017",
+        "bio": "Fondatore della Fam."
+      },
+      {
+        "name": "Ben",
+        "role": "Istruttore della Fam",
+        "fact": "Certificato IKO",
+        "bio": "Giornate intere in acqua. Ti segue dalle prime planate a salti e freestyle."
+      },
+      {
+        "name": "Sick Dog Surf",
+        "role": "Operatore locale",
+        "fact": "Team e flotta propri",
+        "bio": "Organizza kite safari sul Mar Rosso dal 2015. A bordo anche un Kite Tour Leader europeo, con barca d'appoggio e servizio di soccorso."
+      }
+    ],
+    "crewClosing": "E poi ci sei tu, con il resto della Fam!",
+    "priceTitle": "LA QUOTA",
+    "price": "1.290 €",
+    "priceLabel": "a persona · all-inclusive a bordo",
+    "includedTitle": "Cosa è incluso",
+    "included": [
+      {
+        "icon": "boat",
+        "title": "Viaggio",
+        "items": [
+          "7 notti a bordo in cabina doppia",
+          "Transfer da e per l'aeroporto",
+          "Tassa del parco marino e mance all'equipaggio"
+        ]
+      },
+      {
+        "icon": "food",
+        "title": "Cibo e drink",
+        "items": [
+          "Pensione completa: colazione, pranzo e cena",
+          "Snack, bibite, tè e caffè senza limiti",
+          "Drinks"
+        ]
+      },
+      {
+        "icon": "activity",
+        "title": "Attività",
+        "items": [
+          "Senza vento: wakeboard, snorkeling e SUP",
+          "Lezioni di yoga",
+          "Boat party in più serate"
+        ]
+      },
+      {
+        "icon": "support",
+        "title": "Assistenza",
+        "items": [
+          "Team esperto a bordo, con un Kite Tour Leader europeo",
+          "Barca d'appoggio, soccorso e assistenza in spiaggia",
+          "Assicurazione sportiva YSBR Fam"
+        ]
+      }
+    ],
+    "membershipTitle": "Tessera YSBR Fam 2027 inclusa",
+    "membershipText": "Ti dà accesso al viaggio e alla community: eventi, attività e viaggi riservati ai soci.",
+    "conditionsTitle": "CONDIZIONI",
+    "conditions": [
+      {
+        "title": "Non incluso",
+        "entries": [
+          { "icon": "flight", "price": "Voli", "note": "Per Hurghada: scrivici, ti possiamo aiutare a prenotare" },
+          { "icon": "document", "price": "Visto", "note": "D'ingresso in Egitto, si paga all'arrivo" },
+          { "icon": "shield", "price": "Polizza", "note": "Assicurazione viaggio e sanitaria personale" }
+        ]
+      },
+      {
+        "title": "Lezioni di kite (extra)",
+        "entries": [
+          { "icon": "time", "price": "65 €", "note": "Lezione singola (1h), per principianti e avanzati" },
+          { "icon": "package", "price": "360 €", "note": "Pacchetto Zero to Hero (circa\u00a06h)" }
+        ]
+      },
+      {
+        "title": "Pagamento",
+        "sum": true,
+        "entries": [
+          { "icon": "card", "price": "645 €", "note": "Acconto del 50% alla prenotazione, per bloccare il posto" },
+          { "icon": "calendar", "price": "645 €", "note": "Saldo del 50% entro il 15 luglio 2027" }
+        ]
+      }
+    ],
+    "refundTitle": "RIMBORSI",
+    "refundIntro": "Se non puoi più venire",
+    "refunds": [
+      { "amount": "100%", "when": "Entro il 15 marzo 2027", "text": "Rimborso completo" },
+      { "amount": "30%", "when": "Dal 16 marzo al 15 giugno 2027", "text": "Rimborso parziale" },
+      { "amount": "0%", "when": "Dal 16 giugno 2027", "text": "Nessun rimborso" }
+    ],
+    "refundSwapTitle": "Trovi qualcuno che prende il tuo posto?",
+    "refundSwapText": "Rimborso del 100%, anche dopo queste date.",
+    "faqTitle": "DOMANDE FREQUENTI",
+    "faq": [
+      {
+        "question": "Viaggi da solo/a?",
+        "answer": "Ti abbiniamo a un altro rider in cabina doppia. Se vuoi dividerla con qualcuno in particolare, indicalo quando prenoti."
+      },
+      {
+        "question": "Posso noleggiare l'attrezzatura?",
+        "answer": "Sì, il noleggio è disponibile. Segnalalo in fase di iscrizione."
+      },
+      {
+        "question": "Che assicurazione ho?",
+        "answer": "L'assicurazione sportiva YSBR Fam è inclusa: copertura in caso di infortunio e spese mediche. L'assicurazione viaggio e sanitaria personale non è inclusa ed è fortemente consigliata. Controlla che copra anche il kitesurf (ad es. Europ Assistance)."
+      },
+      {
+        "question": "Arrivi prima o parti tardi?",
+        "answer": "Arrivo venerdì 17 settembre: ti serve un hotel. A El Gouna (Three Corners Rihana + kite al Makani Beach Club) o a Hurghada (Marlin Inn, Marriott). Volo notturno o all'alba di sabato 25 settembre: meglio un hotel a Hurghada con late check-out e spiaggia, o un beach club (es. Playkite), invece di aspettare in barca."
+      },
+      {
+        "question": "Cosa serve prima di partire?",
+        "answer": "Passaporto valido almeno 6 mesi dal rientro. Visto d'ingresso: si paga all'arrivo. Voli non inclusi: ti aiutiamo a prenotarli. Tutte le info pratiche arrivano dopo la prenotazione."
+      }
+    ],
+    "bookTitle": "PRENOTA",
+    "bookIntro": "24 posti. Quando finiscono, finiscono.",
+    "bookSteps": [
+      {
+        "title": "Compila il form",
+        "text": "I tuoi dati, con chi vuoi dividere la cabina, esigenze alimentari o allergie, eventuali lezioni."
+      },
+      {
+        "title": "Paga l'acconto",
+        "text": "645 € tramite PayPal o bonifico: il posto è tuo."
+      },
+      {
+        "title": "Versa il saldo",
+        "text": "645 € entro il 15 luglio 2027."
+      }
+    ],
+    "contactsTitle": "Contatti",
+    "closing": "Ci vediamo a bordo! YESSBROO",
+    "credits": "Kite Safari organizzato da YSBR Fam in collaborazione con Sick Dog Surf, operatore locale in Egitto."
+  },
   "privacy": {
     "title": "PRIVACY & COOKIE POLICY",
-    "lastUpdate": "Ultimo aggiornamento: ottobre 2026",
+    "lastUpdate": "Ultimo aggiornamento: dicembre 2026",
     "sections": [
       {
         "title": "Titolare del trattamento",
@@ -340,15 +583,15 @@
       },
       {
         "title": "Dati raccolti",
-        "body": "Il presente sito web non raccoglie direttamente dati personali degli utenti tramite sistemi di tracciamento proprietari o aree di registrazione.\n\nIl modulo di iscrizione all'associazione è gestito da Cognitoforms, servizio di terze parti soggetto alla propria informativa privacy.\n\nÈ inoltre disponibile un modulo \"Collabora\" che consente di inviare un messaggio (nome, email e testo) tramite il proprio programma di posta elettronica: i dati inseriti vengono trasmessi esclusivamente via email all'associazione e non sono memorizzati dal sito."
+        "body": "Il presente sito web non raccoglie direttamente dati personali degli utenti tramite sistemi di tracciamento proprietari o aree di registrazione.\n\nI moduli di iscrizione all'associazione e ai viaggi sono gestiti tramite Cognito Forms (Cognito, LLC), servizio di terze parti soggetto alla propria informativa privacy, che conserva i dati negli Stati Uniti.\n\nIl modulo di iscrizione al Kite Safari raccoglie dati anagrafici e di contatto, dati relativi al passaporto, preferenze di cabina, livello ed esperienza nelle attività in acqua, esigenze alimentari, allergie ed eventuali condizioni mediche da segnalare. Con il consenso espresso nel modulo, questi dati sono trattati per organizzare il viaggio, attivare la tessera YSBR Fam e le coperture assicurative e gestire le pratiche con le autorità locali. Per le stesse finalità possono essere comunicati a Sick Dog Surf, partner organizzativo del viaggio in Egitto.\n\nÈ inoltre disponibile un modulo \"Collabora\" che consente di inviare un messaggio (nome, email e testo) tramite il proprio programma di posta elettronica: i dati inseriti vengono trasmessi esclusivamente via email all'associazione e non sono memorizzati dal sito."
       },
       {
         "title": "Cookie",
-        "body": "Questo sito non utilizza cookie di profilazione o di marketing. Potrebbero essere presenti esclusivamente cookie tecnici necessari al funzionamento del server di hosting (Aruba S.p.A.), che non richiedono il consenso dell'utente ai sensi dell'art. 122 del Codice Privacy."
+        "body": "Questo sito non utilizza cookie di profilazione, di marketing o di statistica. Potrebbero essere presenti esclusivamente cookie tecnici necessari al funzionamento del server di hosting (Aruba S.p.A.), che non richiedono il consenso dell'utente ai sensi dell'art. 122 del Codice Privacy.\n\nLa lingua scelta dall'utente viene ricordata nella memoria locale del browser (localStorage): l'informazione resta sul dispositivo, non viene inviata all'associazione e può essere cancellata dalle impostazioni del browser.\n\nTrattandosi solo di strumenti tecnici, il sito non mostra un banner per il consenso ai cookie."
       },
       {
         "title": "Servizi di terze parti",
-        "body": "Il sito utilizza i seguenti servizi esterni:\n\n• Cognitoforms — per il modulo di iscrizione soci\n• Instagram e WhatsApp — link esterni ai profili dell'associazione"
+        "body": "Il sito utilizza i seguenti servizi esterni:\n\n• Cognito Forms — per i moduli di iscrizione all'associazione e ai viaggi\n• Google Drive — per i documenti dell'associazione (statuto, safeguarding)\n• Instagram e WhatsApp — link esterni ai profili dell'associazione\n\nSono tutti link: questi servizi si aprono solo quando l'utente li seleziona e da quel momento valgono le rispettive informative."
       },
       {
         "title": "Log del server",
@@ -356,7 +599,7 @@
       },
       {
         "title": "Diritti dell'utente",
-        "body": "Ai sensi del Regolamento UE 2016/679 (GDPR), l'utente ha il diritto di accedere ai propri dati personali, richiederne la rettifica o la cancellazione, limitarne il trattamento e opporsi al trattamento stesso. Per esercitare tali diritti è possibile contattare il Titolare all'indirizzo email indicato sopra."
+        "body": "Ai sensi del Regolamento UE 2016/679 (GDPR), l'utente ha il diritto di accedere ai propri dati personali, richiederne la rettifica o la cancellazione, limitarne il trattamento, opporsi al trattamento stesso e revocare in qualsiasi momento il consenso prestato. Può inoltre proporre reclamo al Garante per la protezione dei dati personali. Per esercitare tali diritti è possibile contattare il Titolare all'indirizzo email indicato sopra."
       },
       {
         "title": "Modifiche alla presente informativa",

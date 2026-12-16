@@ -8,6 +8,7 @@ import seo from './vite-seo.js'
 const pages = {
   main: 'index.html',
   kitesurf: 'kitesurf/index.html',
+  kiteSafari: 'kite-safari/index.html',
 }
 
 // https://vite.dev/config/

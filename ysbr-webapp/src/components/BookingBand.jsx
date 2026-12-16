@@ -9,14 +9,15 @@ const BOOKING_NUMBERS = [
 ];
 const INSTAGRAM = { label: "@ysbrfam", href: "https://instagram.com/ysbrfam/" };
 
-// Fascia nera con i contatti per prenotare, come il piede del volantino
-function BookingBand({ className = "" }) {
+// Fascia nera con i contatti per prenotare, come il piede del volantino.
+// "title" (facoltativo) sostituisce "Prenota su WhatsApp"
+function BookingBand({ className = "", title }) {
   const { t } = useLanguage();
 
   return (
     <div className={`${styles.booking} ${className}`}>
       <div className={styles.bookingHead}>
-        <span className={styles.bookingTitle}>{t("courses.bookCta")}</span>
+        <span className={styles.bookingTitle}>{title ?? t("courses.bookCta")}</span>
         <a
           className={styles.bookingSocial}
           href={INSTAGRAM.href}

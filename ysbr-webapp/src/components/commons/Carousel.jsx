@@ -7,7 +7,8 @@ import { useLanguage } from '../../context/LanguageContext';
  * Componente Carousel - Un carosello React moderno, responsive e personalizzabile
  * 
  * @param {Object} props
- * @param {Array} props.slides - Array di slide da mostrare (può contenere URL immagini o componenti JSX)
+ * @param {Array} props.slides - Array di slide da mostrare: URL di immagini, foto con la loro
+ *   inquadratura ({ src, y, ratio }, vedi FRAMING in AboutUs.jsx) o componenti JSX
  * @param {number} props.autoPlayDelay - Tempo in ms tra una slide e l'altra in autoplay (default: 5000ms)
  * @param {boolean} props.showNavButtons - Mostra/nascondi i pulsanti di navigazione (default: true)
  * @param {boolean} props.showDots - Mostra/nascondi gli indicatori a punti (default: true)
@@ -174,22 +175,34 @@ const Carousel = ({
       >
         {/* Container delle slide */}
         <div className={styles.carousel}>
-          {slides.map((slide, index) => (
-            <div 
-              key={index} 
-              className={`${styles.slide} ${index === currentIndex ? styles.active : ''}`}
-              aria-hidden={index !== currentIndex}
-            >
-              {typeof slide === 'string' ? (
-                // Se la slide è una stringa, trattala come URL immagine
-                // decoding async: la decodifica delle foto grandi non blocca le animazioni
-                <img src={slide} alt={`Slide ${index + 1}`} decoding="async" />
-              ) : (
-                // Altrimenti, renderizza il contenuto JSX passato
-                slide
-              )}
-            </div>
-          ))}
+          {slides.map((slide, index) => {
+            // Un semplice URL vale come foto senza inquadratura particolare
+            const photo = typeof slide === 'string' ? { src: slide } : slide?.src ? slide : null;
+
+            return (
+              <div
+                key={index}
+                className={`${styles.slide} ${index === currentIndex ? styles.active : ''}`}
+                aria-hidden={index !== currentIndex}
+              >
+                {photo ? (
+                  // decoding async: la decodifica delle foto grandi non blocca le animazioni
+                  <img
+                    src={photo.src}
+                    alt={`Slide ${index + 1}`}
+                    decoding="async"
+                    style={{
+                      objectPosition: photo.y && `center ${photo.y}`,
+                      maxWidth: photo.ratio && `calc(${height} * ${photo.ratio})`,
+                    }}
+                  />
+                ) : (
+                  // Altrimenti, renderizza il contenuto JSX passato
+                  slide
+                )}
+              </div>
+            );
+          })}
         </div>
         
         {/* Pulsanti di navigazione (condizionali) */}

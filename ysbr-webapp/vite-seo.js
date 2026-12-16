@@ -13,6 +13,7 @@ const SITE_URL = "https://www.ysbr.it/";
 const PAGES = {
   "/": "home",
   "/kitesurf/": "kitesurf",
+  "/kite-safari/": "kiteSafari",
 };
 
 // Stessi dati del footer (App.jsx): se cambiano là vanno aggiornati anche qui

@@ -1,15 +1,34 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import styles from '../styles/footer.module.css';
 import { useLanguage } from '../context/LanguageContext';
+import { replaceHash } from '../utils/sections';
 import PrivacyModal from './PrivacyModal';
 
 import { FaInstagram } from "react-icons/fa";
 import { FaWhatsapp } from "react-icons/fa";
 
+// www.ysbr.it/#privacy apre subito l'informativa: è il link da dare ai moduli
+// esterni (Cognito Forms) dove si chiede di confermare di averla letta
+const isPrivacyLink = () => window.location.hash === '#privacy';
+
 function Footer({ logoSrc, address, piva, statuteLink, instagramUrl, whatsappUrl }) {
   const { t } = useLanguage();
-  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(isPrivacyLink);
+
+  useEffect(() => {
+    const openFromLink = () => {
+      if (isPrivacyLink()) setPrivacyOpen(true);
+    };
+    window.addEventListener('hashchange', openFromLink);
+    return () => window.removeEventListener('hashchange', openFromLink);
+  }, []);
+
+  // Via anche l'hash, altrimenti ricaricando la pagina l'informativa si riaprirebbe
+  const closePrivacy = () => {
+    setPrivacyOpen(false);
+    if (isPrivacyLink()) replaceHash('');
+  };
 
   return (
     <footer className={styles.footer_container}>
@@ -65,7 +84,7 @@ function Footer({ logoSrc, address, piva, statuteLink, instagramUrl, whatsappUrl
           </a>
         </div>
       </div>
-      <PrivacyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+      <PrivacyModal isOpen={privacyOpen} onClose={closePrivacy} />
     </footer>
   );
 }
