@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import styles from '../styles/footer.module.css';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 import { replaceHash } from '../utils/sections';
 import PrivacyModal from './PrivacyModal';
 

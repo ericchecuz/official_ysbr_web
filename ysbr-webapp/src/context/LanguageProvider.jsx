@@ -1,12 +1,11 @@
-import { createContext, useContext, useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect } from "react";
+import { LanguageContext } from "./LanguageContext";
 import it from "../translations/it.json";
 import en from "../translations/en.json";
 
 const translations = { it, en };
 const SUPPORTED = ["it", "en"];
 const STORAGE_KEY = "ysbr-lang";
-
-const LanguageContext = createContext();
 
 // In navigazione privata o con i cookie bloccati localStorage può lanciare:
 // la lingua non è abbastanza importante da far saltare il sito
@@ -91,12 +90,4 @@ export function LanguageProvider({ page = "home", children }) {
       {children}
     </LanguageContext.Provider>
   );
-}
-
-export function useLanguage() {
-  const context = useContext(LanguageContext);
-  if (!context) {
-    throw new Error("useLanguage must be used within a LanguageProvider");
-  }
-  return context;
 }

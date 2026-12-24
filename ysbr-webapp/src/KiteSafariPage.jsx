@@ -12,7 +12,8 @@ import SiteLayout from './components/SiteLayout';
 import PriceList from './components/PriceList';
 import BookingBand from './components/BookingBand';
 import FaqItem from './components/FaqItem';
-import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { LanguageProvider } from './context/LanguageProvider';
+import { useLanguage } from './hooks/useLanguage';
 import { useSectionUrl } from './hooks/useSectionUrl';
 import { scrollToSection } from './utils/sections';
 // Titoli, card, foto e bottoni sono quelli della pagina kitesurf: una sola

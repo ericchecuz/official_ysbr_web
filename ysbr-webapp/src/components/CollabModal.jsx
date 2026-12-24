@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IoClose, IoMailOutline } from "react-icons/io5";
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 import { useScrollLock } from "../hooks/useScrollLock";
 import { overlayMotion, panelMotion } from "./commons/modalMotion";
 import styles from "../styles/collab_modal.module.css";

@@ -1,7 +1,7 @@
 import Header from './Header';
 import Footer from './Footer';
 import logoImage from '../assets/ysbr-logo.png';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 
 const WHATSAPP_URL = "https://wa.me/393421545885";
 

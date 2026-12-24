@@ -1,6 +1,6 @@
 import styles from "../styles/courses.module.css";
 import { IoLogoInstagram, IoLogoWhatsapp } from "react-icons/io5";
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 
 // Gli stessi contatti della fascia in fondo al volantino
 const BOOKING_NUMBERS = [

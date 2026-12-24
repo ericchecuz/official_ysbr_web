@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import styles from '../styles/hero.module.css';
 import heroVideo1 from '../assets/video-sito-ysbr.mp4';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 
 function Hero() {
   const { t } = useLanguage();

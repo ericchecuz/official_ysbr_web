@@ -8,7 +8,7 @@ import {
   IoDocumentTextOutline,
 } from "react-icons/io5";
 import styles from "../styles/events_modal.module.css";
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 import { useScrollLock } from "../hooks/useScrollLock";
 import { overlayMotion, panelMotion } from "./commons/modalMotion";
 
@@ -20,6 +20,8 @@ import { overlayMotion, panelMotion } from "./commons/modalMotion";
  * Badge facoltativi: collab, tbc (da confermare), soldOut (posti esauriti).
  * "page" (facoltativo): pagina del sito dedicata all'evento; nella card compare
  * il bottone "Programma completo", che la apre nella lingua scelta.
+ * "link" (facoltativo): programma su un sito esterno, per gli eventi delle
+ * collab che non hanno una nostra pagina; stesso bottone, in una nuova scheda.
  */
 const eventsData = [
   {
@@ -44,6 +46,8 @@ const eventsData = [
     end: "2027-01-10",
     title: "SNOW SHUTTLE con Sbanda Brianza",
     location: "Corvatsch (CH)",
+    collab: true,
+    link: "https://forms.gle/DFsWZN9UAYs8pW8G6",
     tags: ["snowboard", "ski"],
   },
   {
@@ -56,10 +60,12 @@ const eventsData = [
   },
   {
     id: 9,
-    start: "2027-02-07",
-    end: "2027-02-07",
+    start: "2027-02-06",
+    end: "2027-02-06",
     title: "NIGHT SNOW SHUTTLE con Sbanda Brianza",
     location: "Aprica (SO)",
+    collab: true,
+    link: "https://forms.gle/EnwNFtaZLmbQqEBK6",
     tags: ["snowboard", "ski"],
   },
   {
@@ -367,15 +373,20 @@ function EventsModal({ isOpen, onClose }) {
                         key={event.id}
                         className={`${styles.eventCard} ${isPast(event.end) ? styles.eventCardPast : ""}`}
                       >
-                        <div className={styles.eventMain}>
-                          <div className={styles.eventCardHeader}>
-                            <h4 className={styles.eventTitle}>
-                              {event.title}
+                        {/* Titolo a sinistra, che va a capo se serve; i badge sempre in alto a destra */}
+                        <div className={styles.eventCardHeader}>
+                          <h4 className={styles.eventTitle}>{event.title}</h4>
+                          {(event.collab || event.tbc || event.soldOut || isPast(event.end)) && (
+                            <div className={styles.eventBadges}>
                               {event.collab && <span className={styles.collabBadge}>{t("eventsModal.collab")}</span>}
                               {event.tbc && <span className={styles.tbcBadge}>{t("eventsModal.tbc")}</span>}
                               {event.soldOut && <span className={styles.soldOutBadge}>{t("eventsModal.soldOut")}</span>}
-                            </h4>
-                          </div>
+                              {isPast(event.end) && <span className={styles.pastLabel}>{t("eventsModal.past")}</span>}
+                            </div>
+                          )}
+                        </div>
+                        <div className={styles.eventBody}>
+                        <div className={styles.eventMain}>
                           <p className={styles.eventDate}>
                             <IoCalendarOutline className={styles.inlineIcon} />
                             {t(`eventsModal.dates.${event.id}`)}
@@ -392,15 +403,24 @@ function EventsModal({ isOpen, onClose }) {
                               {t("eventsModal.fullProgram")}
                             </a>
                           )}
+                          {event.link && (
+                            <a
+                              className={styles.programLink}
+                              href={event.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <IoDocumentTextOutline className={styles.programIcon} />
+                              {t("eventsModal.fullProgram")}
+                            </a>
+                          )}
                         </div>
                         <div className={styles.eventTags}>
                           {event.tags.map((tag) => (
                             <span key={tag} className={styles.eventTag}>{tag}</span>
                           ))}
                         </div>
-                        {isPast(event.end) && (
-                          <span className={styles.pastLabel}>{t("eventsModal.past")}</span>
-                        )}
+                        </div>
                       </div>
                     ))}
                   </div>

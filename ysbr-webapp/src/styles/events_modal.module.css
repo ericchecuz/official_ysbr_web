@@ -328,9 +328,11 @@
 }
 
 @media (min-width: 769px) {
-    .eventsGridSingle .eventCard {
+    /* Tag in basso, allo stesso livello dell'ultimo elemento a sinistra
+       (luogo o bottone del programma) */
+    .eventsGridSingle .eventBody {
         display: flex;
-        align-items: center;
+        align-items: flex-end;
         justify-content: space-between;
         gap: 2rem;
     }
@@ -338,6 +340,11 @@
     .eventsGridSingle .eventMain {
         flex: 1 1 auto;
         min-width: 0;
+    }
+
+    /* Senza il margine sotto l'ultimo elemento, il fondo dei tag coincide col suo */
+    .eventsGridSingle .eventMain > :last-child {
+        margin-bottom: 0;
     }
 
     .eventsGridSingle .eventTags {
@@ -368,11 +375,21 @@
     opacity: 0.6;
 }
 
+/* Titolo a sinistra, che va a capo se serve; badge sempre in alto a destra */
 .eventCardHeader {
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
     margin-bottom: 0.35rem;
+}
+
+.eventBadges {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.35rem;
+    /* Allineati alla prima riga del titolo */
+    margin-top: 0.15rem;
 }
 
 .eventTitle {
@@ -380,15 +397,14 @@
     font-size: 1.15rem;
     color: white;
     margin: 0;
-    display: flex;
-    align-items: center;
+    min-width: 0;
     text-transform: uppercase;
-    gap: 0.5rem;
 }
 
 .collabBadge,
 .tbcBadge,
 .soldOutBadge {
+    white-space: nowrap;
     font-family: var(--font-family);
     font-size: 0.6rem;
     font-weight: 700;
@@ -466,10 +482,9 @@
     font-size: 1.05rem;
 }
 
+/* Evento concluso: stesso posto dei badge, in grigio */
 .pastLabel {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
+    white-space: nowrap;
     font-size: 0.6rem;
     font-weight: 700;
     text-transform: uppercase;

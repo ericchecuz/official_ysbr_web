@@ -1,7 +1,7 @@
 import { useState } from "react";
 import styles from "../styles/join_us.module.css";
 import { FaInstagram } from "react-icons/fa";
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 import CollabModal from "./CollabModal";
 import RollingNumber from "./commons/RollingNumber";
 import { MEMBERS_COUNT } from "../data/stats";

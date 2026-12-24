@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import styles from '../../styles/carousel.module.css';
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
-import { useLanguage } from '../../context/LanguageContext';
+import { useLanguage } from '../../hooks/useLanguage';
 
 /**
  * Componente Carousel - Un carosello React moderno, responsive e personalizzabile

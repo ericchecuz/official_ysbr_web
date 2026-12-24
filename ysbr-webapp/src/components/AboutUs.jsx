@@ -4,7 +4,7 @@ import ChipGroup from "./commons/ChipGroup";
 import Carousel from "./commons/Carousel";
 import CrossfadeStack from "./commons/CrossfadeStack";
 import ServicesModal from "./ServicesModal";
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 
 import slide1 from "../assets/slide1.jpg";
 import slide2 from "../assets/slide2.jpg";

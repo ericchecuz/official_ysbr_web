@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import styles from '../styles/header.module.css';
 import { FaChevronDown, FaChevronRight, FaLock } from 'react-icons/fa';
 import { IoGlobeOutline } from 'react-icons/io5';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 import { scrollToSection } from '../utils/sections';
 
 function Header({ leftItems = [], rightItems = [], logoSrc }) {
@@ -31,7 +31,7 @@ function Header({ leftItems = [], rightItems = [], logoSrc }) {
     return () => document.removeEventListener("pointerdown", handleClickOutside);
   }, []);
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const lastScrollYRef = React.useRef(0);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -50,36 +50,33 @@ function Header({ leftItems = [], rightItems = [], logoSrc }) {
     setOpenSubmenu((open) => (open === item.label ? null : item.label));
   };
 
-  const debounce = (func, wait) => {
-    let timeout;
-    return (...args) => {
-      clearTimeout(timeout);
-      timeout = setTimeout(() => func(...args), wait);
-    };
-  };
-
-  const handleScroll = useCallback(
-    debounce(() => {
-      const currentScrollY = window.scrollY;
-      const delta = currentScrollY - lastScrollY;
-
-      if (delta > 0) {
-        setIsHeaderVisible(false);
-      } else if (delta < 0 || currentScrollY <= 0) {
-        setIsHeaderVisible(true);
-      }
-
-      setLastScrollY(currentScrollY);
-    }, 50),
-    [lastScrollY]
-  );
-
+  // Si nasconde scorrendo verso il basso e ricompare tornando su (o in cima).
+  // Controlla 50 ms dopo l'ultimo evento di scroll, per non scattare a ogni pixel.
   useEffect(() => {
+    let timeout;
+
+    const handleScroll = () => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        const currentScrollY = window.scrollY;
+        const delta = currentScrollY - lastScrollYRef.current;
+
+        if (delta > 0) {
+          setIsHeaderVisible(false);
+        } else if (delta < 0 || currentScrollY <= 0) {
+          setIsHeaderVisible(true);
+        }
+
+        lastScrollYRef.current = currentScrollY;
+      }, 50);
+    };
+
     window.addEventListener('scroll', handleScroll);
     return () => {
+      clearTimeout(timeout);
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [handleScroll]);
+  }, []);
 
 
   const handleSmoothScroll = (e, href) => {

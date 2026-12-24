@@ -2,7 +2,7 @@ import styles from "../styles/courses.module.css";
 import { IoLocationOutline } from "react-icons/io5";
 import PriceList from "./PriceList";
 import BookingBand from "./BookingBand";
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 
 function toArray(value) {
   return Array.isArray(value) ? value : [];

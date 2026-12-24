@@ -4,7 +4,8 @@ import JoinUs from './components/JoinUs';
 import NextEvents from './components/NextEvents';
 import Courses from './components/Courses';
 import SiteLayout from './components/SiteLayout';
-import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { LanguageProvider } from './context/LanguageProvider';
+import { useLanguage } from './hooks/useLanguage';
 import { useSectionUrl } from './hooks/useSectionUrl';
 
 import slide1 from './assets/slide1.jpg';

@@ -4,7 +4,7 @@ import ChipGroup from "./commons/ChipGroup";
 import CrossfadeStack from "./commons/CrossfadeStack";
 import CourseDetails from "./CourseDetails";
 import { IoArrowForward } from "react-icons/io5";
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 
 const CATEGORIES = ["KITE", "YOGA"];
 
